@@ -36,7 +36,7 @@ This is the front-end codebase for the AG Agencies website. It is built using mo
 - `src/components/LeadForm.tsx`: The shared buyer / supplier form, styled by each design.
 - `src/VariantSwitcher.tsx`: The small sliding menu at the bottom of every page that switches designs.
 - `src/variants/`: One folder per design, each with its page component and a `DESIGN.md` describing tokens, layout and the A/B hypothesis:
-  - `ledger/` (Design A), `atelier/` (Design B), `studio/` (Design C).
+  - `ledger/` (A), `atelier/` (B), `studio/` (C), `swatch/` (D), `lookbook/` (E), `orderform/` (F).
 - `DESIGNS.md`: The A/B test plan and how the switcher works.
 
 ## How to Code / Change Specific Parts
@@ -51,7 +51,7 @@ Styling uses **Tailwind CSS** classes inside each variant file in `src/variants/
 
 ### 3. Opening a specific design
 
-Add `?v=a`, `?v=b` or `?v=c` to the URL, or use the switcher tab at the bottom of the page. The choice is remembered in the browser.
+Add `?v=a` through `?v=f` to the URL, or use the switcher tab at the bottom of the page. The choice is remembered in the browser.
 
 ### 4. Updating Images
 

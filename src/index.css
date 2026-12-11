@@ -7,6 +7,11 @@
   --font-studio: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --font-studio-display: "Unbounded", "Outfit", sans-serif;
   --font-studio-serif: "Playfair Display", Georgia, serif;
+  --font-swatch: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-lookbook-display: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-lookbook: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-orderform: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-orderform-condensed: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
 }
 
 html { scroll-behavior: smooth; }

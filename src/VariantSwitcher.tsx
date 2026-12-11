@@ -21,9 +21,9 @@ export default function VariantSwitcher({ current, onChange }: { current: Varian
       </button>
       <div
         id="variant-panel"
-        className={`pointer-events-auto w-full bg-neutral-900 text-neutral-100 transition-[max-height] duration-300 ease-out overflow-hidden ${open ? 'max-h-96' : 'max-h-0'}`}
+        className={`pointer-events-auto w-full bg-neutral-900 text-neutral-100 transition-[max-height] duration-300 ease-out overflow-y-auto ${open ? 'max-h-[70vh]' : 'max-h-0'}`}
       >
-        <div className="mx-auto max-w-5xl grid gap-px bg-neutral-800 md:grid-cols-3">
+        <div className="mx-auto max-w-5xl grid gap-px bg-neutral-800 sm:grid-cols-2 md:grid-cols-3">
           {variants.map((v) => (
             <button
               key={v.key}
