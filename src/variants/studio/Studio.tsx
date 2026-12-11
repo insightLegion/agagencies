@@ -1,4 +1,6 @@
 import LeadForm from '../../components/LeadForm';
+import MobileMenu from '../../components/MobileMenu';
+import { quoteFor } from '../../components/quote';
 import { about, brand, buyer, categories, custom, footer, hero, nav, supplier } from '../../content';
 
 // Design C "Studio": white ground, pill navigation, rounded photo cards, heavy lowercase wordmark. See DESIGN.md.
@@ -19,7 +21,7 @@ export default function Studio() {
             <nav className="hidden md:flex gap-7 text-sm">
               {nav.slice(0, 2).map((n) => <a key={n.href} href={n.href} className="hover:opacity-60">{n.name}</a>)}
             </nav>
-            <span className="md:hidden" />
+            <MobileMenu className="justify-self-start text-sm" panelClass="bg-white text-[#1F1D1B] font-studio" ctaClass={form.button} />
             <a href="#home" className="font-studio-display font-bold lowercase text-2xl tracking-tight">ag agencies</a>
             <nav className="justify-self-end flex gap-7 text-sm">
               {nav.slice(2).map((n) => <a key={n.href} href={n.href} className="hidden md:inline hover:opacity-60">{n.name}</a>)}
@@ -51,6 +53,7 @@ export default function Studio() {
               <article key={c.slug} className="text-center">
                 <img src={c.portrait} alt={c.title} className="aspect-[3/4] w-full object-cover rounded-[1.5rem]" referrerPolicy="no-referrer" loading="lazy" />
                 <h3 className="mt-4 font-semibold text-lg">{c.title}</h3>
+                <a href="#buyer" onClick={quoteFor(c.title)} className="mt-1 inline-block text-sm underline underline-offset-4">Get a quote</a>
                 <p className="mt-1 text-sm text-neutral-500 px-2">{c.description}</p>
               </article>
             ))}

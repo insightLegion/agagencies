@@ -1,4 +1,6 @@
 import LeadForm from '../../components/LeadForm';
+import MobileMenu from '../../components/MobileMenu';
+import { quoteFor } from '../../components/quote';
 import { about, brand, buyer, categories, custom, footer, hero, nav, supplier } from '../../content';
 
 // Design E "Lookbook": full-screen photo panels, one per category, forms on dark olive. See DESIGN.md.
@@ -19,7 +21,10 @@ export default function Lookbook() {
           <nav className="hidden md:flex gap-6 text-sm">
             {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
           </nav>
-          <a href="#buyer" className="text-sm underline underline-offset-4">Get a quotation</a>
+          <div className="flex items-center gap-5">
+            <MobileMenu className="text-sm" panelClass="bg-[#2E3327] text-[#ECEBE4] font-lookbook-display font-extrabold uppercase" ctaClass={form.button} />
+            <a href="#buyer" className="text-sm underline underline-offset-4">Get a quotation</a>
+          </div>
         </div>
       </header>
 
@@ -48,7 +53,7 @@ export default function Lookbook() {
               <span className="text-sm text-white/70">{String(i + 1).padStart(2, '0')} / {String(categories.length).padStart(2, '0')}</span>
               <h2 className={`${display} text-[clamp(1.9rem,7.5vw,6.5rem)] mt-2`}>{c.title}</h2>
               <p className="mt-3 max-w-md text-white/85">{c.description}</p>
-              <a href="#buyer" className="mt-5 text-sm underline underline-offset-4">Request a quote</a>
+              <a href="#buyer" onClick={quoteFor(c.title)} className="mt-5 text-sm underline underline-offset-4">Request a quote</a>
             </div>
           </article>
         ))}

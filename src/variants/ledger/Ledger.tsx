@@ -1,4 +1,6 @@
 import LeadForm from '../../components/LeadForm';
+import MobileMenu from '../../components/MobileMenu';
+import { quoteFor } from '../../components/quote';
 import { about, brand, buyer, categories, custom, footer, hero, nav, supplier } from '../../content';
 
 // Design A "Ledger": paper ground, black rules, wide uppercase grotesk. See DESIGN.md.
@@ -20,7 +22,7 @@ export default function Ledger() {
             <nav className="hidden md:flex gap-6 text-[11px] uppercase tracking-[0.14em]">
               {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
             </nav>
-            <a href={brand.phone ? `tel:${brand.phone.replace(/\s/g, '')}` : '#'} className="md:hidden text-[11px] uppercase tracking-[0.14em]">Call</a>
+            <MobileMenu className="justify-self-start text-[11px] uppercase tracking-[0.14em]" panelClass="bg-[#F1EEE6] text-[#141414] font-ledger uppercase" ctaClass={form.button} />
             <a href="#home" className="font-bold uppercase tracking-[0.3em] text-sm">{brand.name}</a>
             <a href="#buyer" className="justify-self-end text-[11px] uppercase tracking-[0.14em] border border-[#141414] px-3 py-1.5 hover:bg-[#141414] hover:text-[#F1EEE6] transition-colors">Get a quote</a>
           </div>
@@ -53,7 +55,7 @@ export default function Ledger() {
                 <img src={c.image} alt={c.title} className="aspect-[4/5] w-full object-cover grayscale-[20%]" referrerPolicy="no-referrer" loading="lazy" />
                 <div className={`border-t ${rule} p-4 flex justify-between gap-3 items-baseline`}>
                   <h3 className="text-sm lowercase first-letter:uppercase">{c.title}</h3>
-                  <span className="text-[11px] uppercase tracking-[0.14em] shrink-0">bulk</span>
+                  <a href="#buyer" onClick={quoteFor(c.title)} className="text-[11px] uppercase tracking-[0.14em] shrink-0 underline underline-offset-4">Quote</a>
                 </div>
                 <p className="px-4 pb-5 text-sm text-neutral-600 leading-relaxed">{c.description}</p>
               </article>

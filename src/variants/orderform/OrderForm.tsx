@@ -1,4 +1,6 @@
 import LeadForm from '../../components/LeadForm';
+import MobileMenu from '../../components/MobileMenu';
+import { quoteFor } from '../../components/quote';
 import { about, brand, buyer, categories, custom, footer, hero, nav, supplier } from '../../content';
 
 // Design F "Order form": carbon-copy blue ink on white, categories as a spec table. See DESIGN.md.
@@ -27,7 +29,10 @@ export default function OrderForm() {
             <nav className="hidden md:flex gap-5">
               {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
             </nav>
-            <a href="#buyer" className={`${form.button} py-1.5 px-4 text-xs`}>Get a quotation</a>
+            <div className="flex items-center gap-4">
+              <MobileMenu className="font-orderform-condensed uppercase tracking-wide" panelClass="bg-white text-[#1B2FD6] font-orderform-condensed uppercase" ctaClass={form.button} />
+              <a href="#buyer" className={`${form.button} py-1.5 px-4 text-xs`}>Get a quotation</a>
+            </div>
           </div>
         </header>
 
@@ -68,7 +73,7 @@ export default function OrderForm() {
               {categories.map((c) => (
                 <tr key={c.slug} className="align-top">
                   <td className="px-4 md:px-6 py-4"><img src={c.image} alt="" className="w-16 md:w-28 aspect-square object-cover" referrerPolicy="no-referrer" loading="lazy" /></td>
-                  <td className="px-4 py-4"><h3 className="font-semibold text-base">{c.title}</h3><p className="mt-1 text-[#1B2FD6]/80 max-w-xs">{c.description}</p><a href="#buyer" className="mt-2 inline-block underline underline-offset-4 md:hidden">Request quote</a></td>
+                  <td className="px-4 py-4"><h3 className="font-semibold text-base">{c.title}</h3><p className="mt-1 text-[#1B2FD6]/80 max-w-xs">{c.description}</p><a href="#buyer" onClick={quoteFor(c.title)} className="mt-2 inline-block underline underline-offset-4">Request quote</a></td>
                   {specs[c.slug].map(([k, v], i) => <td key={k} className={`px-4 py-4 ${i === 2 ? 'hidden lg:table-cell' : 'hidden md:table-cell'}`}>{v}</td>)}
                 </tr>
               ))}

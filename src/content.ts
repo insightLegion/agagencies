@@ -91,6 +91,10 @@ export const buyer = {
     { id: 'buyerBudget', label: 'Estimated budget / target price', type: 'text', placeholder: 'e.g. ₹50,000 or ₹300/unit', required: true },
     { id: 'buyerMessage', label: 'Specific requirements (quantity, sizes, customization)', type: 'textarea', placeholder: 'Describe your bulk requirement in detail', full: true },
   ] as Field[],
+  steps: [
+    { title: 'Your details', ids: ['buyerName', 'buyerCompany', 'buyerEmail', 'buyerPhone'] },
+    { title: 'Your order', ids: ['buyerCategory', 'buyerBudget', 'buyerMessage'] },
+  ],
   submit: 'Request custom quotation',
   success: { title: 'Quotation request sent', body: 'We have received your request. Our sales team will prepare a custom quote and contact you within 24 hours.', again: 'Send another request' },
 };
@@ -116,6 +120,10 @@ export const supplier = {
     { id: 'gstNumber', label: 'GST number (if in India)', type: 'text', placeholder: '22AAAAA0000A1Z5' },
     { id: 'message', label: 'Capacity & pricing details', type: 'textarea', placeholder: 'Monthly capacity, MOQ, lead times, certifications', full: true },
   ] as Field[],
+  steps: [
+    { title: 'Your company', ids: ['firstName', 'company', 'country', 'email', 'phone'] },
+    { title: 'Your products', ids: ['category', 'pricing', 'gstNumber', 'message'] },
+  ],
   submit: 'Apply as a supplier',
   success: { title: 'Application received', body: 'Our sourcing team will review your profile and reach out within a few working days.', again: 'Send another application' },
   image: img('1521791136064-7986c2920216', 1200),

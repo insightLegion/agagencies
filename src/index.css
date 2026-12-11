@@ -11,6 +11,12 @@
   --font-lookbook-display: "Syne", "Helvetica Neue", Arial, sans-serif;
   --font-lookbook: "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-orderform: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-loom-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-loom: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-dispatch-display: "Saira Stencil One", Impact, sans-serif;
+  --font-dispatch: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-fitting-display: "Gloock", Georgia, serif;
+  --font-fitting: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-orderform-condensed: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
 }
 
@@ -19,3 +25,9 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Design H conveyor: CSS so hover and focus can pause it. */
+@keyframes conveyor { to { transform: translateX(-50%); } }
+.conveyor { animation: conveyor 28s linear infinite; }
+.conveyor:hover, .conveyor:focus-within { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .conveyor { animation: none; } }
