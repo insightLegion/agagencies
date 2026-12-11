@@ -29,47 +29,41 @@ This is the front-end codebase for the AG Agencies website. It is built using mo
 
 ## Project Structure (What Does What?)
 
-- `index.html`: The main entry point of the application.
-- `src/main.tsx`: The initialization file where React attaches to the HTML.
-- `src/App.tsx`: The root React component. It manages the layout and includes all the primary sections of the landing page.
-- `src/index.css`: The global CSS file where Tailwind is imported and custom global styles (like scrollbar hiding) are defined.
-- `src/components/`: Contains all reusable sections of the website:
-  - `Navbar.tsx`: The top navigation bar (handles desktop and mobile menus).
-  - `Hero.tsx`: The main visual header at the top of the page.
-  - `About.tsx`: "Who We Are" text.
-  - `Products.tsx`: The grid of product categories offered.
-  - `BuyerForm.tsx`: The form section for bulk buyers.
-  - `SupplierForm.tsx`: The form section for supply chain partners.
-  - `Footer.tsx`: The bottom footer with links and contact info.
+- `index.html`: The entry point. Loads the Google Fonts used by the designs.
+- `src/main.tsx`: Where React attaches to the HTML.
+- `src/App.tsx`: Picks the active design (A, B or C) and renders the bottom switcher.
+- `src/content.ts`: **All text, links, categories, images and form fields.** Edit copy here; every design reads it.
+- `src/components/LeadForm.tsx`: The shared buyer / supplier form, styled by each design.
+- `src/VariantSwitcher.tsx`: The small sliding menu at the bottom of every page that switches designs.
+- `src/variants/`: One folder per design, each with its page component and a `DESIGN.md` describing tokens, layout and the A/B hypothesis:
+  - `ledger/` (Design A), `atelier/` (Design B), `studio/` (Design C).
+- `DESIGNS.md`: The A/B test plan and how the switcher works.
 
 ## How to Code / Change Specific Parts
 
 ### 1. Changing Text or Content
 
-Open the respective component in `src/components/` (e.g., if you want to change the text in the Hero section, open `Hero.tsx`) and simply modify the text or HTML/JSX tags.
+Open `src/content.ts` and edit the string. All three designs update.
 
 ### 2. Changing Colors or Styling
 
-Styling uses **Tailwind CSS**. You'll see classes like `bg-amber-500` (background color) or `text-slate-300` (text color). You can change these classes directly on the elements.
-*Tip: Look up the Tailwind CSS documentation if you want to find an exact color shade.*
+Styling uses **Tailwind CSS** classes inside each variant file in `src/variants/`. The colour and type choices of each design are listed in its `DESIGN.md`.
 
-### 3. Modifying Navigation Links
+### 3. Opening a specific design
 
-If you want to add a new section, you must:
-
-- Add a new `<section id="your-new-id">` in `App.tsx` or its own component.
-- In `Navbar.tsx`, add the link to the `navLinks` array:
-  `{ name: 'New Section', href: '#your-new-id' }`
+Add `?v=a`, `?v=b` or `?v=c` to the URL, or use the switcher tab at the bottom of the page. The choice is remembered in the browser.
 
 ### 4. Updating Images
 
-Find the `<img>` tags or `backgroundImage` URLs in the components and replace the generic `unsplash.com` links with the direct link to your own images.
+Image URLs live in `src/content.ts` (the `img(...)` calls). Replace the Unsplash IDs with your own image URLs.
 
 ## Hosting and Deployment
 
 This is a static site, meaning it does not rely on a complex backend server. You can host it almost anywhere for free or very cheap!
 
-**Recommended Free Hosts:**
+**GitHub Pages (already set up):** every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it at `https://<owner>.github.io/agagencies/`.
+
+**Other Free Hosts:**
 
 - **Vercel**: (Easiest) Connect your GitHub repository to Vercel, and it will deploy automatically.
 - **Netlify**: Similar to Vercel, very easy to use with GitHub.

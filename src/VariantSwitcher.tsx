@@ -1,0 +1,47 @@
+import { useState } from 'react';
+import { variants, type VariantKey } from './variants';
+
+// Fixed tab at the bottom of every page; slides up a panel to switch A/B designs.
+export default function VariantSwitcher({ current, onChange }: { current: VariantKey; onChange: (k: VariantKey) => void }) {
+  const [open, setOpen] = useState(false);
+  const active = variants.find((v) => v.key === current)!;
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-50 flex flex-col items-center pointer-events-none" aria-live="polite">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls="variant-panel"
+        className="pointer-events-auto flex items-center gap-2 rounded-t-lg bg-neutral-900 text-neutral-100 px-4 py-2 text-xs font-medium tracking-wide shadow-lg hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+      >
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-sm bg-neutral-100 text-neutral-900 font-bold">{active.key.toUpperCase()}</span>
+        Design {active.key.toUpperCase()}: {active.name}
+        <span className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden>▴</span>
+      </button>
+      <div
+        id="variant-panel"
+        className={`pointer-events-auto w-full bg-neutral-900 text-neutral-100 transition-[max-height] duration-300 ease-out overflow-hidden ${open ? 'max-h-96' : 'max-h-0'}`}
+      >
+        <div className="mx-auto max-w-5xl grid gap-px bg-neutral-800 md:grid-cols-3">
+          {variants.map((v) => (
+            <button
+              key={v.key}
+              type="button"
+              onClick={() => { onChange(v.key); setOpen(false); window.scrollTo({ top: 0 }); }}
+              aria-pressed={v.key === current}
+              className={`text-left p-5 bg-neutral-900 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neutral-100 ${v.key === current ? 'bg-neutral-800' : ''}`}
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="text-2xl font-bold">{v.key.toUpperCase()}</span>
+                <span className="font-semibold">{v.name}</span>
+                {v.key === current && <span className="ml-auto text-xs text-neutral-400">current</span>}
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-neutral-400">{v.hypothesis}</p>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
