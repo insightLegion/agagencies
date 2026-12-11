@@ -1,4 +1,6 @@
 import LeadForm from '../../components/LeadForm';
+import MobileMenu from '../../components/MobileMenu';
+import { quoteFor } from '../../components/quote';
 import { about, brand, buyer, categories, custom, footer, hero, nav, supplier } from '../../content';
 
 // Design B "Atelier": cream, hairline grey frames, italic serif wordmark over a photo collage. See DESIGN.md.
@@ -23,7 +25,7 @@ export default function Atelier() {
           <nav className="hidden md:flex gap-5 text-sm">
             {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
           </nav>
-          <a href="#buyer" className="md:hidden text-sm">Quote</a>
+          <MobileMenu className="justify-self-start text-sm" panelClass="bg-[#EDEAE2] text-[#2B2A26] font-atelier" ctaClass={form.button} />
           <a href="#home" className="font-atelier-display italic text-3xl leading-none">ag agencies</a>
           <a href="#buyer" className="justify-self-end text-sm border-b border-current hover:border-transparent">Get a quotation</a>
         </div>
@@ -67,7 +69,7 @@ export default function Atelier() {
           <ul className={`divide-y divide-[#2B2A26]/40 border-y ${line}/40`}>
             {categories.map((c) => (
               <li key={c.slug}>
-                <a href="#buyer" className="flex items-center justify-between py-2.5 text-base hover:pl-2 transition-[padding]">
+                <a href="#buyer" onClick={quoteFor(c.title)} className="flex items-center justify-between py-2.5 text-base hover:pl-2 transition-[padding]">
                   <span>{c.title} /</span>
                   <Arrow />
                 </a>

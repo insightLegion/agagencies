@@ -1,4 +1,6 @@
 import LeadForm from '../../components/LeadForm';
+import MobileMenu from '../../components/MobileMenu';
+import { quoteFor } from '../../components/quote';
 import { about, brand, buyer, categories, custom, footer, hero, nav, supplier } from '../../content';
 
 // Design D "Swatch": a fabric swatch book. Side rail nav, one coloured band per category. See DESIGN.md.
@@ -24,7 +26,10 @@ export default function Swatch() {
           {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
           <a href="#buyer" className="mt-4 bg-[#1E1A14] text-[#F5F1E8] px-4 py-2 text-center font-semibold">Get a quotation</a>
         </nav>
-        <a href="#buyer" className="md:hidden bg-[#1E1A14] text-[#F5F1E8] px-4 py-2 text-sm font-semibold self-center">Get a quotation</a>
+        <div className="md:hidden flex items-center gap-4">
+          <MobileMenu className="text-sm font-semibold" panelClass="bg-[#F5F1E8] text-[#1E1A14] font-swatch font-bold" ctaClass={form.button} />
+          <a href="#buyer" className="bg-[#1E1A14] text-[#F5F1E8] px-4 py-2 text-sm font-semibold">Get a quotation</a>
+        </div>
         <ul className="hidden md:flex gap-1" aria-hidden>
           {swatches.map((s) => <li key={s.name} className="h-6 w-6" style={{ background: s.bg }} />)}
         </ul>
@@ -63,7 +68,7 @@ export default function Swatch() {
                     <h2 className={h2}>{c.title}</h2>
                     <p className="mt-4 max-w-md text-lg leading-relaxed">{c.description}</p>
                   </div>
-                  <a href="#buyer" className="underline underline-offset-4 font-semibold">Ask for a quote on {c.title.toLowerCase()}</a>
+                  <a href="#buyer" onClick={quoteFor(c.title)} className="underline underline-offset-4 font-semibold">Ask for a quote on {c.title.toLowerCase()}</a>
                 </div>
                 <img src={c.image} alt={c.title} className="h-64 md:h-full w-full object-cover" referrerPolicy="no-referrer" loading="lazy" />
               </article>
