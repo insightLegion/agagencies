@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  --font-ledger: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-atelier: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-atelier-display: "Instrument Serif", Georgia, serif;
+  --font-studio: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-studio-display: "Unbounded", "Outfit", sans-serif;
+  --font-studio-serif: "Playfair Display", Georgia, serif;
 }
 
-@layer utilities {
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
