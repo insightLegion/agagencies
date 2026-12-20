@@ -34,7 +34,7 @@ export default function MobileMenu({ className = '', panelClass, ctaClass }: { c
               transition={{ duration: 0.2 }}
               className={`fixed inset-0 z-[60] flex flex-col p-6 md:hidden ${panelClass}`}
             >
-              <button type="button" onClick={close} autoFocus className="self-end text-sm underline underline-offset-4">Close</button>
+              <button type="button" onClick={close} autoFocus className="self-end text-small underline underline-offset-4">Close</button>
               <nav className="mt-8 flex flex-col">
                 {footer.quickLinks.map((n, i) => (
                   <motion.a
@@ -44,13 +44,13 @@ export default function MobileMenu({ className = '', panelClass, ctaClass }: { c
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.04 * i + 0.05 }}
-                    className="py-3 text-3xl border-b border-current/15"
+                    className="py-3 text-heading border-b border-current/15"
                   >
                     {n.name}
                   </motion.a>
                 ))}
               </nav>
-              <a href="#buyer" onClick={close} className={`mt-auto text-center ${ctaClass}`}>Get a quotation</a>
+              <a href="#buyer" onClick={close} className={`mt-auto text-center ${ctaClass}`}>Get a quote</a>
             </motion.div>
           )}
         </AnimatePresence>,

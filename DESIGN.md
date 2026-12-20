@@ -32,15 +32,22 @@ The logo is the only uppercase text on the page.
 
 ### Type
 
-**Syne**, the font of the logo, for all text. Headings use the wide ExtraBold cut of the logo. The film keeps its own
-lettering in Bricolage Grotesque.
+**Helvetica** (Helvetica Neue, then Helvetica, then Arial) for all text. **Syne** 800 is for the logo only. The film keeps
+its own lettering in Bricolage Grotesque.
 
-| Role | Size | Weight |
-|------|------|--------|
-| Hero H1 | clamp(2rem, 3.7vw, 4.25rem), line-height 1.02 | 800 |
-| Band H2 and section H2 | clamp(1.75rem, 3.6vw, 3rem), line-height 1.05 | 800 |
-| Body | 1rem to 1.125rem, line-height 1.6 | 400 |
-| Rail links, meta | 0.875rem | 400 |
+There are four sizes and two weights (400 and 700). The tokens are in `src/index.css`. Do not add a size.
+
+| Token | Size | Use |
+|-------|------|-----|
+| `text-display` | clamp(2.5rem, 4.6vw, 4.5rem), bold | The heading at the top of the page |
+| `text-heading` | clamp(1.75rem, 3vw, 2.75rem), bold | Band and section headings |
+| `text-body` | 1.125rem | Text, buttons, list titles (bold) |
+| `text-small` | 0.9375rem | Navigation, labels, form fields, list details, footer |
+
+### Writing
+
+Say what the company does in plain, short sentences. Do not use words such as "premium", "trusted" or "solutions".
+Keep the top heading at three lines or fewer on a desktop screen.
 
 ### Layout
 

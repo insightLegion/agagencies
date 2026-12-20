@@ -21,7 +21,19 @@
 }
 
 @theme inline {
-  --font-site: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-site: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-logo: "Syne", "Helvetica Neue", Arial, sans-serif;
+  /* The whole type scale: four sizes, in regular and bold. Do not add sizes; only the logo has its own. */
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.55;
+  --text-heading: clamp(1.75rem, 3vw, 2.75rem);
+  --text-heading--line-height: 1.08;
+  --text-heading--letter-spacing: -0.025em;
+  --text-display: clamp(2.5rem, 4.6vw, 4.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.035em;
   --color-ground: var(--ground);
   --color-ink: var(--ink);
   --color-panel: var(--panel);
