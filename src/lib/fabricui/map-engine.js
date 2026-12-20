@@ -347,7 +347,7 @@ export class FoldMap {
     g.fillStyle = P.back; g.fillRect(0, 0, W, H);
     FoldMap.weave(g, W, H);
     const BAYER = Dither.T4;
-    const font = (w, px) => `${w} ${px}px "Bricolage Grotesque", system-ui, sans-serif`;
+    const font = (w, px) => `${w} ${px}px "Syne", system-ui, sans-serif`;
     const TEXT = P.text, MID = P.mid, DIM = P.dim;
     const dither = (x, y, w, h, f, cell = 1.5) => {
       for (let j = 0; j * cell < h; j++) for (let i = 0; i * cell < w; i++)

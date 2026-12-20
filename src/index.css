@@ -1,30 +1,32 @@
 @import "tailwindcss";
 
-/* Site tokens. Navy is the lead colour: the ink in the light theme, the ground in the dark theme. See DESIGN.md. */
+/* Site tokens. Text and grounds are neutral; blue is the accent: the logo, the buttons, the corporate band and the quotation band. See DESIGN.md. */
 :root, [data-theme="light"] {
   --ground: #F5F1E8;
-  --ink: #03023A;
+  --ink: #0C1224;
   --panel: #EAE4D4;
-  --corporate: #03023A;
+  /* The quiet gradient of the blue surfaces. */
+  --blue-grad: linear-gradient(135deg, #12389A 0%, #0B2A7A 48%, #071B56 100%);
+  --accent: #0B2A7A;
+  --corporate: var(--blue-grad);
   --corporate-ink: #EFEBDD;
   --focus-fill: #FFF7E6;
 }
 [data-theme="dark"] {
-  --ground: #03023A;
+  --ground: #0E121B;
   --ink: #EFEBDD;
-  --panel: #0A0958;
-  --corporate: #14177F;
-  --corporate-ink: #EFEBDD;
-  --focus-fill: #14177F;
+  --panel: #171D29;
+  --accent: #1B45B5;
+  --focus-fill: #1F2736;
 }
 
 @theme inline {
-  --font-swatch: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-logo: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-site: "Syne", "Helvetica Neue", Arial, sans-serif;
   --color-ground: var(--ground);
   --color-ink: var(--ink);
   --color-panel: var(--panel);
-  --color-navy: #03023A;
+  --color-accent: var(--accent);
+  --color-navy: #0B2A7A;
   --color-calico: #F5F1E8;
   --color-khaki: #C9B99A;
   --color-hivis: #F26A1B;
@@ -37,13 +39,9 @@ html { scroll-behavior: smooth; background: var(--ground); }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* A woven cloth face for swatch cards: two thread directions over the swatch colour. Pure CSS, so the cloth cards can redraw it. */
-.weave {
-  background-color: var(--swatch);
-  background-image:
-    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.14) 0 2px, transparent 2px 6px);
-}
+/* The blue gradient: the logo in both themes; the quotation band in the light theme (it is cream in the dark one). */
+.blue-grad { background-image: var(--blue-grad); }
+[data-theme="light"] .ink-grad { background-image: var(--blue-grad); }
 
 /* Fabric Kit theme (added by the shadcn CLI from fabrickit.org/r/theme.json). */
   :root, [data-theme="dark"] {
@@ -211,18 +209,17 @@ html { scroll-behavior: smooth; background: var(--ground); }
     pointer-events: none;
 }
 /* Fabric Kit, fitted to this site: square corners, the site's type and colours. */
-.fui { font-family: var(--font-swatch); --fabric-radius: 0px; --fabric-cell-radius: 0px; --fabric-radius-sm: 0px; --fabric-roundness: 0; }
-[data-theme="light"] .fui:not([data-theme="dark"]) { --fabric-card: #FFFFFF; --fabric-page: #F5F1E8; --fabric-text: #03023A; --fabric-text-rgb: 3 2 58; --fabric-text-mid: rgb(3 2 58 / 0.7); --fabric-text-dim: rgb(3 2 58 / 0.5); --fabric-edge: inset 0 0 0 2px #03023A; --fabric-focus: 2px solid #03023A; }
-[data-theme="dark"] .fui, .fui[data-theme="dark"] { --fabric-card: #0A0958; --fabric-page: #03023A; --fabric-panel: #0A0958; --fabric-text: #EFEBDD; --fabric-text-rgb: 239 235 221; --fabric-text-mid: rgb(239 235 221 / 0.7); --fabric-text-dim: rgb(239 235 221 / 0.5); --fabric-edge: inset 0 0 0 2px #EFEBDD; --fabric-focus: 2px solid #EFEBDD; }
-/* The cloth map is printed in navy in both themes. */
+.fui { font-family: var(--font-site); --fabric-radius: 0px; --fabric-cell-radius: 0px; --fabric-radius-sm: 0px; --fabric-roundness: 0; }
+[data-theme="light"] .fui:not([data-theme="dark"]) { --fabric-card: #FFFFFF; --fabric-page: #F5F1E8; --fabric-text: #0C1224; --fabric-text-rgb: 12 18 36; --fabric-text-mid: rgb(12 18 36 / 0.7); --fabric-text-dim: rgb(12 18 36 / 0.5); --fabric-edge: inset 0 0 0 2px #0C1224; --fabric-focus: 2px solid #0C1224; }
+[data-theme="dark"] .fui, .fui[data-theme="dark"] { --fabric-card: #171D29; --fabric-page: #0E121B; --fabric-panel: #171D29; --fabric-text: #EFEBDD; --fabric-text-rgb: 239 235 221; --fabric-text-mid: rgb(239 235 221 / 0.7); --fabric-text-dim: rgb(239 235 221 / 0.5); --fabric-edge: inset 0 0 0 2px #EFEBDD; --fabric-focus: 2px solid #EFEBDD; }
+/* The cloth map is printed on dark cloth in both themes. */
 .fui-map.fmap {
   user-select: none; /* a pin drag must not select the city names */
-  --map-bg: #03023A; --map-back: #0A0958; --map-cover: #0A0958; --map-cover-ink: #DCDCDC;
+  --map-bg: #0C1224; --map-back: #171D29; --map-cover: #171D29; --map-cover-ink: #DCDCDC;
   --map-ink: #EFEBDD; --map-ink-rgb: 239 235 221; --map-relief: #EFEBDD;
 }
-/* The zip: navy cloth in the light theme, khaki cloth in the dark theme; the section's own rule is its edge. */
-.fui-zipper.zip { --fabric-cloth: 3 2 58; --zip-stitch: rgb(239 235 221 / 0.35); background: var(--panel); box-shadow: none; }
-[data-theme="dark"] .fui-zipper.zip { --fabric-cloth: 201 185 154; --zip-stitch: rgb(3 2 58 / 0.35); }
-/* ASCII art: white glyphs on black. Screen drops the black on navy; inverted and multiplied it drops the white on calico. */
+/* The zip: khaki cloth; the section's own rule is its edge. */
+.fui-zipper.zip { --fabric-cloth: 201 185 154; --zip-stitch: rgb(12 18 36 / 0.35); background: var(--panel); box-shadow: none; }
+/* ASCII art: white glyphs on black. Screen drops the black on charcoal; inverted and multiplied it drops the white on calico. */
 .ascii { mix-blend-mode: screen; opacity: 0.55; }
 [data-theme="light"] .ascii { filter: invert(1); mix-blend-mode: multiply; }

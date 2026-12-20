@@ -6,7 +6,7 @@
 // SUBJECT  four category groups, each on its own printed fabric swatch (pinked edge, stitch line); the sign reads first.
 // STOCK    cream cardstock, quiet fibre (the kit sheet).
 // PALETTE  the page tokens: ground Calico #F5F1E8, ink Thread #1E1A14, leads Khaki #C9B99A / Hi-vis #F26A1B /
-//          Navy #1F2A44 / Kraft #B8744A, wordmark #DCDCDC on #03023A, accents cream #F6EDD6, tape #E9E5D8,
+//          Navy #0B2A7A / Kraft #B8744A, wordmark #DCDCDC on #0B2A7A, accents cream #F6EDD6, tape #E9E5D8,
 //          hard-hat yellow #F2C230, shadow umber #7A4A26.
 // LIGHT    one key from the upper left, a little from the front ([-0.7, 1.1, 0.4]); warm umber shadows.
 // LENS     pitch 40 deg, mild perspective; sharp band over the whole model, blur only on the far and near page.
@@ -19,8 +19,8 @@
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { createHarness2D } from './harness-2d.js';
 
-const C = { calico: '#F5F1E8', thread: '#1E1A14', khaki: '#C9B99A', orange: '#F26A1B', navy: '#1F2A44', kraft: '#B8744A',
-  sign: '#03023A', signInk: '#DCDCDC', cream: '#F6EDD6', tape: '#E9E5D8', hat: '#F2C230', wood: '#8A5F3C', shadow: '#7A4A26' };
+const C = { calico: '#F5F1E8', thread: '#1E1A14', khaki: '#C9B99A', orange: '#F26A1B', navy: '#0B2A7A', kraft: '#B8744A',
+  sign: '#0B2A7A', signInk: '#DCDCDC', cream: '#F6EDD6', tape: '#E9E5D8', hat: '#F2C230', wood: '#8A5F3C', shadow: '#7A4A26' };
 
 // ---- frame and layout: one row on a wide frame, two rows of two on a tall one --------------------------------------
 const ASPECT = innerWidth / innerHeight, TALL = ASPECT < 1.2;

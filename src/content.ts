@@ -1,15 +1,14 @@
-// All site copy in one place. Every design variant renders this same content.
-// Photos are self-hosted in public/img (WebP, from Pexels). BASE_URL keeps the paths right under the GitHub Pages sub-path.
-const img = (name: string) => `${import.meta.env.BASE_URL}img/${name}.webp`;
+// All site copy in one place. The parts that the /admin page edits are in src/data/*.json (see public/admin/config.yml).
+import products from './data/products.json';
+import extraSections from './data/sections.json';
+import site from './data/site.json';
+
+// The data files hold paths like /img/name.webp (public/img). BASE_URL keeps them right when the site is under a sub-path.
+const asset = (path: string) => (/^https?:/.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, ''));
 
 export const brand = {
   name: 'AG Agencies',
-  city: 'Kolkata, West Bengal, India',
-  phone: '+91 98765 43210',
-  email: 'info@agagencies.in',
-  instagram: 'https://instagram.com',
-  facebook: 'https://facebook.com',
-  linkedin: 'https://linkedin.com',
+  ...site.contact,
 };
 
 export const nav = [
@@ -20,13 +19,12 @@ export const nav = [
 ];
 
 export const hero = {
-  tag: 'Premium quality supplier in India',
-  title: 'Garments, safety workwear & corporate gifting',
-  body: 'AG Agencies is your trusted partner for high-quality supplies. Based in Kolkata, delivering reliable solutions to businesses across India.',
+  tag: site.hero.tag,
+  title: site.hero.title,
+  body: site.hero.body,
   primary: { label: 'Explore products', href: '#products' },
   secondary: { label: 'Get a quotation', href: '#buyer' },
   points: ['Premium quality', 'Pan-India delivery', 'Trusted partner'],
-  image: { src: img('fabric'), alt: 'Rolls of fabric in many colours' },
 };
 
 export const about = {
@@ -42,12 +40,12 @@ export const about = {
   film: { src: `${import.meta.env.BASE_URL}film/ag-agencies.mp4`, poster: `${import.meta.env.BASE_URL}film/poster.jpg`, label: 'A short film: four fabric swatches name the product categories, then threads run from Kolkata across a map of India.' },
 };
 
-export const categories = [
-  { slug: 'garments', title: 'Garments', description: 'High-quality fabrics and modern designs for everyday comfort and durability.', image: img('garments'), alt: 'A stack of folded shirts held in two hands' },
-  { slug: 'safety', title: 'Safety workwear', description: 'Industry-standard protective gear ensuring safety without compromising mobility.', image: img('safety'), alt: 'A worker in a hi-vis vest and a yellow safety helmet' },
-  { slug: 'corporate', title: 'Corporate wear', description: 'Professional and elegant uniforms that represent your brand with pride.', image: img('corporate'), alt: 'Navy and grey suit jackets on a rail' },
-  { slug: 'gifting', title: 'Corporate gifting', description: 'Thoughtful and premium gifts to appreciate your clients and employees.', image: img('gifting'), alt: 'Three kraft gift boxes stacked, with a paper tag' },
-];
+// One colour band per product. `color` is the band colour and `swatch` its fabric name.
+export const categories = products.map((p) => ({ ...p, slug: p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), image: asset(p.image) }));
+
+// Extra blocks added on the /admin page; shown after "Who we are".
+export type ExtraSection = { title: string; body: string; image?: string; alt?: string; buttonLabel?: string; buttonHref?: string };
+export const sections = (extraSections as ExtraSection[]).map((x) => ({ ...x, image: x.image && asset(x.image) }));
 
 // Cities on the cloth map, in the map sheet's own px (600 x 400). The first is home; distances on the cards are measured from it.
 export const delivery = {
@@ -135,14 +133,14 @@ export const supplier = {
   ] as Field[],
   submit: 'Apply as a supplier',
   success: { title: 'Application received', body: 'Our sourcing team will review your profile and reach out within a few working days.', again: 'Send another application' },
-  image: { src: img('factory'), alt: 'Two workers rolling fabric in a garment factory' },
+  image: { src: asset(site.supplier.image), alt: site.supplier.alt },
   globeLabel: 'The Earth, drawn in small signs, turning',
 };
 
 export const footer = {
   blurb: 'Your trusted partner for garments, safety workwear, and corporate gifting. Delivering excellence across India.',
   quickLinks: [{ name: 'Home', href: '#home' }, ...nav],
-  credits: 'Photos: Pexels.',
+  credits: site.credits,
   // Made with the Devault ASCII generator from the corporate wear photo; the characters are the letters of the brand name.
   ascii: { src: `${import.meta.env.BASE_URL}img/ascii-rail.webp`, alt: 'A rail of suit jackets, drawn in the letters of the name AG Agencies' },
 };

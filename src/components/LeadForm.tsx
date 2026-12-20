@@ -27,7 +27,7 @@ export function FieldControl({ f, classes }: { f: Field; classes: Classes; key?:
 export function SuccessMessage({ success, classes, onAgain }: { success: Success; classes: Classes; onAgain: () => void }) {
   return (
     <div className="py-12 text-center" role="status">
-      <h3 className="text-2xl font-semibold">{success.title}</h3>
+      <h3 className="text-2xl font-extrabold">{success.title}</h3>
       <p className="mt-3 max-w-md mx-auto opacity-70">{success.body}</p>
       <button type="button" onClick={onAgain} className={`${classes.button} mt-8 inline-flex`}>{success.again}</button>
     </div>

@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# The /admin page (Sveltia CMS). Each save is a commit to the branch below; the host then builds the site again.
+
+backend:
+  name: github
+  repo: insightLegion/agagencies
+  branch: main
+  auth_methods: [token] # sign in with a GitHub access token; no sign-in server is set up
+
+# Uploaded photos go to public/img. The site reads them as /img/<name>.
+media_folder: /public/img
+public_folder: /img
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    description: Each product is one colour band on the page, in this order. Drag to change the order.
+    file: /src/data/products.json
+    identifier_field: title
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Name }
+      - { name: description, label: Description, widget: text }
+      - { name: image, label: Photo, widget: image }
+      - { name: alt, label: Photo description (for screen readers) }
+      - { name: swatch, label: Colour name, hint: 'The fabric name shown on the band, for example Khaki.' }
+      - { name: color, label: Band colour, widget: color, allowInput: true, default: '#C9B99A' }
+
+  - name: sections
+    label: Extra sections
+    label_singular: Section
+    description: Extra blocks shown after "Who we are", in this order.
+    file: /src/data/sections.json
+    identifier_field: title
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Heading }
+      - { name: body, label: Text, widget: text }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: alt, label: Photo description (for screen readers), required: false }
+      - { name: buttonLabel, label: Button text, required: false }
+      - { name: buttonHref, label: Button link, required: false, hint: 'A web address, or #buyer for the quotation form.' }
+
+  - name: site
+    label: Site
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Top of page, photos and contact
+        file: src/data/site.json
+        fields:
+          - name: hero
+            label: Top of page
+            widget: object
+            fields:
+              - { name: tag, label: Small line above the heading }
+              - { name: title, label: Heading }
+              - { name: body, label: Text, widget: text }
+          - name: supplier
+            label: Partner section photo
+            widget: object
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Photo description (for screen readers) }
+          - name: contact
+            label: Contact details
+            widget: object
+            fields:
+              - { name: city, label: Address line }
+              - { name: phone, label: Phone }
+              - { name: email, label: Email }
+              - { name: instagram, label: Instagram link }
+              - { name: facebook, label: Facebook link }
+              - { name: linkedin, label: LinkedIn link }
+          - { name: credits, label: Photo credit line in the footer, required: false }
