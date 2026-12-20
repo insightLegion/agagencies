@@ -25,7 +25,6 @@ export const hero = {
   primary: { label: 'Explore products', href: '#products' },
   secondary: { label: 'Get a quotation', href: '#buyer' },
   points: ['Premium quality', 'Pan-India delivery', 'Trusted partner'],
-  image: { src: asset(site.hero.image), alt: site.hero.alt },
 };
 
 export const about = {

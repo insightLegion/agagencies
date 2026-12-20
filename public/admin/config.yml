@@ -62,8 +62,6 @@ collections:
               - { name: tag, label: Small line above the heading }
               - { name: title, label: Heading }
               - { name: body, label: Text, widget: text }
-              - { name: image, label: Photo, widget: image }
-              - { name: alt, label: Photo description (for screen readers) }
           - name: supplier
             label: Partner section photo
             widget: object

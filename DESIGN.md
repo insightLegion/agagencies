@@ -7,35 +7,38 @@ one full-width colour band for each product category.
 
 ### Colour
 
-Deep navy is the lead colour. The page has a light theme and a dark theme. The attribute `data-theme` on `<html>`
-selects the theme. The tokens are in `src/index.css`.
+Text and grounds are neutral. Deep blue is the accent. The page has a light theme and a dark theme. The attribute
+`data-theme` on `<html>` selects the theme. The tokens are in `src/index.css`.
 
 | Name | Light | Dark | Use |
 |------|-------|------|-----|
-| Ground | Calico `#F5F1E8` | Deep navy `#03023A` | Page ground, side rail |
-| Ink | Deep navy `#03023A` | `#EFEBDD` | Text, 2 px rules, primary button |
-| Panel | `#EAE4D4` | `#0A0958` | Quiet panels |
-| Khaki | `#C9B99A` | same | Garments band |
+| Ground | Calico `#F5F1E8` | Charcoal `#0E121B` | Page ground, side rail |
+| Ink | `#0C1224` | `#EFEBDD` | Text, 2 px rules |
+| Panel | `#EAE4D4` | `#171D29` | Quiet panels |
+| Accent | Deep blue `#0B2A7A` | `#1B45B5` | Primary buttons |
+| Blue gradient | `#12389A` to `#0B2A7A` to `#071B56`, 135 degrees | same | Logo, corporate band, quotation band (light theme only) |
+| Khaki | `#C9B99A` | same | Garments band, the zip |
 | Hi-vis orange | `#F26A1B` | same | Safety workwear band, button hover |
-| Corporate navy | `#03023A` | `#14177F` | Corporate wear band (light text) |
 | Kraft | `#B8744A` | same | Corporate gifting band |
-| Logo text | `#DCDCDC` | same | Wordmark on the navy block |
+| Logo text | `#DCDCDC` | same | Wordmark on the blue block |
 
-The four band colours are also the swatch strip in the side rail and the markers in the lists.
+The text on a band is ink or cream. The page selects the one with the better contrast. The band colours are also the
+swatch strip in the side rail.
 
 ### Logo
 
-A deep navy rectangle with the name in Syne 800, uppercase, wide, with a 6 degree slant (`src/components/Logo.tsx`).
+A deep blue rectangle with the name in Syne 800, uppercase, with a 6 degree slant (`src/components/Logo.tsx`).
 The logo is the only uppercase text on the page.
 
 ### Type
 
-**Bricolage Grotesque** for all other text. Headings are bold and tight. Body text is regular.
+**Syne**, the font of the logo, for all text. Headings use the wide ExtraBold cut of the logo. The film keeps its own
+lettering in Bricolage Grotesque.
 
 | Role | Size | Weight |
 |------|------|--------|
-| Hero H1 | clamp(2.75rem, 6vw, 5.5rem), line-height 0.95 | 700 |
-| Band H2 and section H2 | clamp(2.25rem, 5vw, 4rem), line-height 0.95 | 700 |
+| Hero H1 | clamp(2rem, 3.7vw, 4.25rem), line-height 1.02 | 800 |
+| Band H2 and section H2 | clamp(1.75rem, 3.6vw, 3rem), line-height 1.05 | 800 |
 | Body | 1rem to 1.125rem, line-height 1.6 | 400 |
 | Rail links, meta | 0.875rem | 400 |
 
@@ -53,7 +56,7 @@ Each effect mounts only when it comes near the viewport (`src/components/InView.
 | Place | Effect | Source |
 |-------|--------|--------|
 | Hero, top right of the photo | Pull cord that changes the theme | Fabric Kit `pull-cord` |
-| Hero, on the photo | Deck of four cloth swatch cards | Fabric Kit `card-stack` |
+| Hero, right panel | Deck of cloth cards with the product photos. It turns every 4 seconds and waits under the pointer. The photo of the top card, darkened, is the background | Fabric Kit `card-stack`, `src/components/ProductDeck.tsx` |
 | Custom solutions block | Zip that opens to show the text | Fabric Kit `zipper` |
 | About, "Pan-India reach" | Folded cloth map of India with routes from Kolkata | Fabric Kit `map`, changed |
 | About | Brand film, 14 seconds, silent, loop | Cinetic v3, source in `film/` |
@@ -61,13 +64,13 @@ Each effect mounts only when it comes near the viewport (`src/components/InView.
 | Partner section | Globe made of dots | glyph-3d, `src/lib/glyph3d/` |
 | Above the footer | Garment rail drawn in the letters of the name | Devault ASCII generator, one image |
 
-The theme button in the rail does the same job as the pull cord. With "reduce motion" set, the film shows controls
-and does not start, and the paper scene shows its end state.
+The theme button in the rail does the same job as the pull cord. With "reduce motion" set, the card deck does not turn,
+the film shows controls and does not start, and the paper scene shows its end state.
 
 ## Principles
 
 1. Colour is the structure. Each category owns a colour and keeps it through the page.
-2. Navy leads. Orange is for one band and for hover only.
+2. Deep blue is the accent: the logo, the buttons and two bands at most. Orange is for one band and for hover only.
 3. Heavy 2 px rules, like the stitched edge of a swatch.
 4. Each effect shows a fact about the business: fabrics, the categories, the delivery area, the partners.
 
@@ -75,4 +78,4 @@ and does not start, and the paper scene shows its end state.
 
 - The page starts seven canvases when a visitor scrolls through all of it. Test on a low-cost phone.
 - The texts on the map's back panel are in `src/lib/fabricui/map-engine.js`, not in `src/content.ts`.
-- Cloth cards cannot show photos. They show CSS weave patterns (`.weave` in `src/index.css`).
+- A cloth card shows only photos that are inside the card's HTML. `ProductDeck.tsx` changes each photo to a data URL.

@@ -1,40 +1,46 @@
-import { lazy, type CSSProperties } from 'react';
-import { CardStack } from '@/components/fabricui/card-stack';
+import { lazy } from 'react';
 import { PullCord } from '@/components/fabricui/pull-cord';
 import InView from './components/InView';
 import LeadForm from './components/LeadForm';
 import Logo from './components/Logo';
 import MobileMenu from './components/MobileMenu';
+import ProductDeck from './components/ProductDeck';
 import { quoteFor } from './components/quote';
 import { about, brand, buyer, categories, custom, delivery, footer, hero, nav, sections, supplier } from './content';
 import { useTheme } from './theme';
 
-// The one design: "Swatch", a fabric swatch book in navy. Side rail, one fabric-coloured band per category. See DESIGN.md.
+// The one design: "Swatch", a fabric swatch book with deep blue accents. Side rail, one fabric-coloured band per category. See DESIGN.md.
 // The heavier effects load only when their section comes near the viewport.
 const DeliveryMap = lazy(() => import('./effects/DeliveryMap'));
 const Globe = lazy(() => import('./effects/Globe'));
 const Zipper = lazy(() => import('@/components/fabricui/zipper').then((m) => ({ default: m.Zipper })));
 
-// Band colours come from the product data. The text is navy on a light colour and cream on a dark one;
-// a band in the brand navy follows the theme (see index.css).
-const NAVY = '#03023A';
-const light = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 140; };
-const swatches = categories.map((c) => (c.color.toUpperCase() === NAVY
+// Band colours come from the product data. The text takes the colour with the better contrast: ink or cream.
+// A band in the brand blue follows the theme (see index.css).
+const BLUE = '#0B2A7A', DEEP = '#0C1224', CREAM = '#EFEBDD';
+const lum = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const inkOn = (hex: string) => ((lum(hex) + 0.05) / (lum(DEEP) + 0.05) >= (lum(CREAM) + 0.05) / (lum(hex) + 0.05) ? DEEP : CREAM);
+if (import.meta.env.DEV) console.assert(inkOn('#C9B99A') === DEEP && inkOn('#B8744A') === DEEP && inkOn('#2E7D5B') === CREAM, 'inkOn');
+const swatches = categories.map((c) => (c.color.toUpperCase() === BLUE
   ? { bg: 'var(--corporate)', ink: 'var(--corporate-ink)', name: c.swatch }
-  : { bg: c.color, ink: light(c.color) ? NAVY : '#EFEBDD', name: c.swatch }));
+  : { bg: c.color, ink: inkOn(c.color), name: c.swatch }));
 // The list markers keep the four brand colours, however many products there are.
 const markers = ['#C9B99A', '#F26A1B', 'var(--corporate)', '#B8744A'];
 const rule = 'border-ink';
 const button = 'inline-flex items-center justify-center px-7 py-3.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2';
-const primary = `${button} bg-ink text-ground hover:bg-hivis hover:text-navy focus-visible:outline-ink`;
+const primary = `${button} bg-accent text-[#EFEBDD] hover:bg-hivis hover:text-[#0C1224] focus-visible:outline-ink`;
 const form = {
   label: 'block text-sm font-medium mb-1.5',
   input: 'w-full bg-ground text-ink border-2 border-ink px-3.5 py-2.5 text-sm outline-none placeholder:text-ink/45 focus-visible:bg-(--focus-fill)',
   button: primary,
 };
 // Forms on the inverse (buyer) band: the band is ink-coloured, so the button is hi-vis.
-const inverseForm = { ...form, input: `${form.input} border-ground`, button: `${button} bg-hivis text-navy hover:bg-ground hover:text-ink focus-visible:outline-ground` };
-const h2 = 'font-bold tracking-tight text-[clamp(2.25rem,5vw,4rem)] leading-[0.95]';
+const inverseForm = { ...form, input: `${form.input} border-ground`, button: `${button} bg-hivis text-[#0C1224] hover:bg-ground hover:text-ink focus-visible:outline-ground` };
+// Syne ExtraBold is the wide cut of the logo, so headings are set smaller than a normal-width face would be.
+const h2 = 'font-extrabold tracking-tight text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.05]';
 const frame = `border-2 ${rule}`;
 
 export default function Site() {
@@ -42,16 +48,17 @@ export default function Site() {
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
-    <div id="home" className="font-swatch bg-ground text-ink min-h-screen md:grid md:grid-cols-[16rem_1fr]">
-      <aside className={`md:sticky md:top-0 md:h-screen border-b-2 md:border-b-0 md:border-r-2 ${rule} p-4 md:p-5 flex md:flex-col items-center md:items-stretch justify-between gap-6 bg-ground z-40`}>
+    // overflow-x-clip: the cloth map draws on a canvas that is wider than the map.
+    <div id="home" className="overflow-x-clip font-site bg-ground text-ink min-h-screen md:grid md:grid-cols-[16rem_1fr]">
+      <aside className={`md:sticky md:top-0 md:h-screen border-b-2 md:border-b-0 md:border-r-2 ${rule} p-4 md:p-5 flex md:flex-col items-center md:items-stretch justify-between gap-3 md:gap-6 bg-ground z-40`}>
         <Logo className="text-sm md:text-base md:py-4" />
         <nav className="hidden md:flex flex-col gap-3 text-sm">
           {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
           <a href="#buyer" className={`${primary} mt-4 px-4 py-2.5`}>Get a quotation</a>
         </nav>
         <div className="md:hidden flex items-center gap-4">
-          <MobileMenu className="text-sm font-semibold" panelClass="bg-ground text-ink font-swatch font-bold" ctaClass={primary} />
-          <a href="#buyer" className="bg-ink text-ground px-3 py-2 text-sm font-semibold">Get a quotation</a>
+          <MobileMenu className="text-sm font-semibold" panelClass="bg-ground text-ink font-site font-bold" ctaClass={primary} />
+          <a href="#buyer" className="bg-accent text-[#EFEBDD] px-3 py-2 text-sm font-semibold">Get a quotation</a>
         </div>
         <div className="hidden md:flex items-center justify-between gap-3">
           <ul className="flex flex-wrap gap-1" aria-hidden>
@@ -66,7 +73,7 @@ export default function Site() {
           <div className="p-6 md:p-12 flex flex-col justify-between gap-10">
             <p className="text-sm font-medium">{hero.tag}</p>
             <div>
-              <h1 className="font-bold tracking-tight text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95]">{hero.title}</h1>
+              <h1 className="font-extrabold tracking-tight text-[clamp(2rem,3.7vw,4.25rem)] leading-[1.02]">{hero.title}</h1>
               <p className="mt-6 max-w-md text-lg leading-relaxed">{hero.body}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={hero.secondary.href} className={primary}>{hero.secondary.label}</a>
@@ -78,31 +85,17 @@ export default function Site() {
             </ul>
           </div>
 
-          {/* A deck of cloth swatch cards over the fabric photo. Drag or flick the top card; arrow keys also turn it. */}
-          <div className={`relative min-h-[30rem] lg:min-h-[38rem] grid place-items-center overflow-hidden border-t-2 lg:border-t-0 lg:border-l-2 ${rule} p-6`}>
-            <img src={hero.image.src} alt={hero.image.alt} className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-navy/35" aria-hidden />
-          <PullCord
-            checked={theme === 'dark'}
-            onCheckedChange={toggleTheme}
-            length={88}
-            sound={false}
-            label={theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'}
-            className="!absolute top-0 right-3 z-10"
-          />
-            {categories.length > 0 && <CardStack label="Product categories" className="relative w-[min(22rem,80vw)]">
-              {categories.map((c, i) => (
-                <div key={c.slug} className="p-3">
-                  <div className="weave h-52" style={{ '--swatch': swatches[i].bg } as CSSProperties} />
-                  <div className="mt-3 flex items-baseline justify-between gap-3">
-                    <h2 className="text-xl font-bold tracking-tight">{c.title}</h2>
-                    <span className="text-xs">{i + 1} of {categories.length}</span>
-                  </div>
-                  <p className="text-xs font-medium">{swatches[i].name}</p>
-                  <p className="mt-2 text-sm leading-snug">{c.description}</p>
-                </div>
-              ))}
-            </CardStack>}
+          {/* A deck of cloth cards, one per product, over that product's photo. The cord changes the theme. */}
+          <div className={`relative min-h-[30rem] lg:min-h-[38rem] grid place-items-center overflow-hidden border-t-2 lg:border-t-0 lg:border-l-2 ${rule} p-6 bg-panel`}>
+            <ProductDeck />
+            <PullCord
+              checked={theme === 'dark'}
+              onCheckedChange={toggleTheme}
+              length={88}
+              sound={false}
+              label={theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'}
+              className="!absolute top-0 right-3 z-10"
+            />
           </div>
         </section>
 
@@ -193,7 +186,7 @@ export default function Site() {
 
         <iframe src={buyer.scene.src} title={buyer.scene.title} loading="lazy" className="block w-full aspect-[4/5] sm:aspect-video bg-calico" />
 
-        <section id="buyer" className="scroll-mt-4 bg-ink text-ground p-6 md:p-12">
+        <section id="buyer" className="ink-grad scroll-mt-4 bg-ink text-ground p-6 md:p-12">
           <p className="text-sm font-medium">{buyer.tag}</p>
           <h2 className={`${h2} mt-2`}>{buyer.title}</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed">{buyer.body}</p>

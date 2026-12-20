@@ -37,7 +37,7 @@ This is the front-end codebase for the AG Agencies website. It is built using mo
 - `public/admin/`: The admin page and its settings.
 - `src/index.css`: Colours for the light theme and the dark theme, and the Fabric Kit theme.
 - `src/theme.ts`: The light / dark switch. The choice is kept in the browser.
-- `src/components/`: `Logo`, `LeadForm`, `MobileMenu`, `InView`, `quote.ts` (category prefill), and `fabricui/` (Fabric Kit).
+- `src/components/`: `Logo`, `LeadForm`, `MobileMenu`, `ProductDeck` (the cards at the top), `InView`, `quote.ts` (category prefill), and `fabricui/` (Fabric Kit).
 - `src/effects/`: `DeliveryMap` (India cloth map) and `Globe` (dot globe).
 - `src/lib/`: The engines of Fabric Kit (`fabricui/`) and glyph-3d (`glyph3d/`, licence in `NOTICE.md`).
 - `public/img/`: The photos, as WebP files.
@@ -51,7 +51,8 @@ The admin page changes the site without code. It can do these things:
 
 - Add, change, remove and reorder **products**. Each product is one colour band with a photo.
 - Add, change, remove and reorder **extra sections**. They show after "Who we are".
-- Replace the **photos** at the top of the page, in the products, in the sections and in the partner section.
+- Replace the **photos** of the products, the sections and the partner section. The product photos also show on the
+  cards at the top of the page.
 - Change the top heading and text, the contact details and the photo credit line.
 
 It is [Sveltia CMS](https://sveltiacms.app/), loaded from a CDN by `public/admin/index.html`. Its settings are in
@@ -77,8 +78,8 @@ Only a person with write access to the repository can sign in. The token stays i
 ### Limits
 
 - Uploaded photos are changed to WebP and made at most 1600 px wide.
-- A product band with the colour `#03023A` (the brand navy) follows the light / dark theme. Other colours stay the same.
-- The film, the paper scene and the swatch cards on the map do not change when you add a product.
+- A product band with the colour `#0B2A7A` (the brand blue) follows the light / dark theme. Other colours stay the same.
+- The film and the paper scene do not change when you add a product.
 - The text of the other sections is in `src/content.ts`.
 
 ## How to Code / Change Specific Parts
