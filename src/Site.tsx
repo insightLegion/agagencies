@@ -6,7 +6,7 @@ import LeadForm from './components/LeadForm';
 import Logo from './components/Logo';
 import MobileMenu from './components/MobileMenu';
 import { quoteFor } from './components/quote';
-import { about, brand, buyer, categories, custom, delivery, footer, hero, nav, supplier } from './content';
+import { about, brand, buyer, categories, custom, delivery, footer, hero, nav, sections, supplier } from './content';
 import { useTheme } from './theme';
 
 // The one design: "Swatch", a fabric swatch book in navy. Side rail, one fabric-coloured band per category. See DESIGN.md.
@@ -15,13 +15,15 @@ const DeliveryMap = lazy(() => import('./effects/DeliveryMap'));
 const Globe = lazy(() => import('./effects/Globe'));
 const Zipper = lazy(() => import('@/components/fabricui/zipper').then((m) => ({ default: m.Zipper })));
 
-// Band colours. Text on khaki, hi-vis and kraft is always navy; the corporate band follows the theme (see index.css).
-const swatches = [
-  { bg: '#C9B99A', ink: '#03023A', name: 'Khaki' },
-  { bg: '#F26A1B', ink: '#03023A', name: 'Hi-vis orange' },
-  { bg: 'var(--corporate)', ink: 'var(--corporate-ink)', name: 'Navy' },
-  { bg: '#B8744A', ink: '#03023A', name: 'Kraft' },
-];
+// Band colours come from the product data. The text is navy on a light colour and cream on a dark one;
+// a band in the brand navy follows the theme (see index.css).
+const NAVY = '#03023A';
+const light = (hex: string) => { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 140; };
+const swatches = categories.map((c) => (c.color.toUpperCase() === NAVY
+  ? { bg: 'var(--corporate)', ink: 'var(--corporate-ink)', name: c.swatch }
+  : { bg: c.color, ink: light(c.color) ? NAVY : '#EFEBDD', name: c.swatch }));
+// The list markers keep the four brand colours, however many products there are.
+const markers = ['#C9B99A', '#F26A1B', 'var(--corporate)', '#B8744A'];
 const rule = 'border-ink';
 const button = 'inline-flex items-center justify-center px-7 py-3.5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2';
 const primary = `${button} bg-ink text-ground hover:bg-hivis hover:text-navy focus-visible:outline-ink`;
@@ -52,10 +54,10 @@ export default function Site() {
           <a href="#buyer" className="bg-ink text-ground px-3 py-2 text-sm font-semibold">Get a quotation</a>
         </div>
         <div className="hidden md:flex items-center justify-between gap-3">
-          <ul className="flex gap-1" aria-hidden>
+          <ul className="flex flex-wrap gap-1" aria-hidden>
             {swatches.map((s) => <li key={s.name} className={`h-6 w-6 ${frame}`} style={{ background: s.bg }} />)}
           </ul>
-          <button type="button" onClick={toggleTheme} className="text-sm underline underline-offset-4">{theme === 'dark' ? 'Light theme' : 'Dark theme'}</button>
+          <button type="button" onClick={toggleTheme} className="shrink-0 text-sm underline underline-offset-4">{theme === 'dark' ? 'Light theme' : 'Dark theme'}</button>
         </div>
       </aside>
 
@@ -88,7 +90,7 @@ export default function Site() {
             label={theme === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme'}
             className="!absolute top-0 right-3 z-10"
           />
-            <CardStack label="Product categories" className="relative w-[min(22rem,80vw)]">
+            {categories.length > 0 && <CardStack label="Product categories" className="relative w-[min(22rem,80vw)]">
               {categories.map((c, i) => (
                 <div key={c.slug} className="p-3">
                   <div className="weave h-52" style={{ '--swatch': swatches[i].bg } as CSSProperties} />
@@ -100,7 +102,7 @@ export default function Site() {
                   <p className="mt-2 text-sm leading-snug">{c.description}</p>
                 </div>
               ))}
-            </CardStack>
+            </CardStack>}
           </div>
         </section>
 
@@ -158,7 +160,7 @@ export default function Site() {
           <ul className={`grid md:grid-cols-3 border-t-2 ${rule} divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink`}>
             {about.facts.map((f, i) => (
               <li key={f.title} className="p-6 md:p-8 flex gap-4">
-                <span className={`w-8 h-8 shrink-0 ${frame}`} style={{ background: swatches[i].bg }} aria-hidden />
+                <span className={`w-8 h-8 shrink-0 ${frame}`} style={{ background: markers[i % 4] }} aria-hidden />
                 <div><h3 className="font-bold">{f.title}</h3><p className="text-sm mt-1 leading-relaxed">{f.desc}</p></div>
               </li>
             ))}
@@ -173,6 +175,22 @@ export default function Site() {
           </div>
         </section>
 
+        {/* Extra sections from the /admin page. */}
+        {sections.map((x) => (
+          <section key={x.title} className={`grid border-b-2 ${rule} ${x.image ? 'md:grid-cols-[1fr_minmax(0,44%)] md:min-h-[24rem]' : ''}`}>
+            <div className="p-6 md:p-12 flex flex-col justify-center gap-6">
+              <h2 className={h2}>{x.title}</h2>
+              <p className="max-w-2xl text-lg leading-relaxed whitespace-pre-line">{x.body}</p>
+              {x.buttonLabel && x.buttonHref && <a href={x.buttonHref} className={`${primary} self-start`}>{x.buttonLabel}</a>}
+            </div>
+            {x.image && (
+              <div className={`relative h-72 md:h-auto border-t-2 md:border-t-0 md:border-l-2 ${rule}`}>
+                <img src={x.image} alt={x.alt ?? ''} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              </div>
+            )}
+          </section>
+        ))}
+
         <iframe src={buyer.scene.src} title={buyer.scene.title} loading="lazy" className="block w-full aspect-[4/5] sm:aspect-video bg-calico" />
 
         <section id="buyer" className="scroll-mt-4 bg-ink text-ground p-6 md:p-12">
@@ -182,7 +200,7 @@ export default function Site() {
           <div className="mt-10 grid lg:grid-cols-[1fr_1.8fr] gap-10">
             <ul className="border-2 border-ground divide-y-2 divide-ground self-start">
               {buyer.why.map((w, i) => (
-                <li key={w.title} className="p-4 flex gap-4"><span className="w-3 shrink-0" style={{ background: i === 2 ? 'var(--ground)' : swatches[i].bg }} aria-hidden /><div><h3 className="font-bold">{w.title}</h3><p className="text-sm">{w.desc}</p></div></li>
+                <li key={w.title} className="p-4 flex gap-4"><span className="w-3 shrink-0" style={{ background: i === 2 ? 'var(--ground)' : markers[i % 4] }} aria-hidden /><div><h3 className="font-bold">{w.title}</h3><p className="text-sm">{w.desc}</p></div></li>
               ))}
             </ul>
             <LeadForm fields={buyer.fields} submit={buyer.submit} success={buyer.success} classes={inverseForm} />
