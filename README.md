@@ -41,6 +41,7 @@ This is the front-end codebase for the AG Agencies website. It is built using mo
 - `src/effects/`: `DeliveryMap` (India cloth map) and `Globe` (dot globe).
 - `src/lib/`: The engines of Fabric Kit (`fabricui/`) and glyph-3d (`glyph3d/`, licence in `NOTICE.md`).
 - `public/img/`: The photos, as WebP files.
+- `brand/`: Brand assets for use outside the site: logos, colours, fonts and photos. See `brand/README.md`.
 - `public/film/`: The brand film. Its source is in `film/` (see `film/README.md` to build it again).
 - `public/papercraft/`: The paper pop-up scene. It is a separate small page that the site shows in a frame.
 - `DESIGN.md`: Colours, type, layout and the list of effects.
