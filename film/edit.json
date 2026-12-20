@@ -1,0 +1,12 @@
+[
+  {"frame": 0, "kind": "brand", "label": "Wordmark block; four swatches fan out from behind it", "line": "AG Agencies. One Kolkata supplier", "role": "promise", "readable": 0, "read_until": 46, "sample": 36},
+  {"frame": 42, "kind": "effect", "label": "The khaki swatch opens into the first page", "sample": 47},
+  {"frame": 54, "kind": "copy", "label": "Khaki twill, hem folds, double stitch", "line": "Garments", "role": "category", "readable": 54, "read_until": 104, "sample": 86},
+  {"frame": 100, "kind": "copy", "label": "Hi-vis orange, reflective tape sweeps in", "line": "Safety workwear", "role": "category", "readable": 108, "read_until": 150, "sample": 132},
+  {"frame": 146, "kind": "copy", "label": "Navy pinstripe draws, buttons land", "line": "Corporate wear", "role": "category", "readable": 154, "read_until": 196, "sample": 184},
+  {"frame": 192, "kind": "copy", "label": "Kraft, ribbon crosses and ties", "line": "Corporate gifting", "role": "category", "readable": 200, "read_until": 242, "sample": 228},
+  {"frame": 238, "kind": "result", "label": "Stitched routes run out from Kolkata across India", "line": "Delivered across India", "role": "proof", "readable": 264, "read_until": 320, "sample": 306},
+  {"frame": 318, "kind": "copy", "label": "Four bands recap the range", "line": "Garments, Safety workwear, Corporate wear, Corporate gifting", "role": "recap", "readable": 332, "read_until": 362, "sample": 346},
+  {"frame": 362, "kind": "effect", "label": "Bands contract into a stack", "sample": 370},
+  {"frame": 374, "kind": "brand", "label": "Wordmark block lands on the stack; hold, then loop", "line": "AG Agencies. One Kolkata supplier", "role": "signature", "readable": 384, "read_until": 432, "sample": 416}
+]

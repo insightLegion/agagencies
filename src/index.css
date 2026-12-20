@@ -1,33 +1,228 @@
 @import "tailwindcss";
 
-@theme {
-  --font-ledger: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-atelier: "Manrope", "Helvetica Neue", Arial, sans-serif;
-  --font-atelier-display: "Instrument Serif", Georgia, serif;
-  --font-studio: "Outfit", "Helvetica Neue", Arial, sans-serif;
-  --font-studio-display: "Unbounded", "Outfit", sans-serif;
-  --font-studio-serif: "Playfair Display", Georgia, serif;
-  --font-swatch: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-  --font-lookbook-display: "Syne", "Helvetica Neue", Arial, sans-serif;
-  --font-lookbook: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --font-orderform: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-loom-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-  --font-loom: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-dispatch-display: "Saira Stencil One", Impact, sans-serif;
-  --font-dispatch: "Work Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-fitting-display: "Gloock", Georgia, serif;
-  --font-fitting: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-orderform-condensed: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+/* Site tokens. Navy is the lead colour: the ink in the light theme, the ground in the dark theme. See DESIGN.md. */
+:root, [data-theme="light"] {
+  --ground: #F5F1E8;
+  --ink: #03023A;
+  --panel: #EAE4D4;
+  --corporate: #03023A;
+  --corporate-ink: #EFEBDD;
+  --focus-fill: #FFF7E6;
+}
+[data-theme="dark"] {
+  --ground: #03023A;
+  --ink: #EFEBDD;
+  --panel: #0A0958;
+  --corporate: #14177F;
+  --corporate-ink: #EFEBDD;
+  --focus-fill: #14177F;
 }
 
-html { scroll-behavior: smooth; }
+@theme inline {
+  --font-swatch: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-logo: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-panel: var(--panel);
+  --color-navy: #03023A;
+  --color-calico: #F5F1E8;
+  --color-khaki: #C9B99A;
+  --color-hivis: #F26A1B;
+  --color-kraft: #B8744A;
+}
+
+html { scroll-behavior: smooth; background: var(--ground); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* Design H conveyor: CSS so hover and focus can pause it. */
-@keyframes conveyor { to { transform: translateX(-50%); } }
-.conveyor { animation: conveyor 28s linear infinite; }
-.conveyor:hover, .conveyor:focus-within { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .conveyor { animation: none; } }
+/* A woven cloth face for swatch cards: two thread directions over the swatch colour. Pure CSS, so the cloth cards can redraw it. */
+.weave {
+  background-color: var(--swatch);
+  background-image:
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.16) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.14) 0 2px, transparent 2px 6px);
+}
+
+/* Fabric Kit theme (added by the shadcn CLI from fabrickit.org/r/theme.json). */
+  :root, [data-theme="dark"] {
+    --fabric-page: #111111;
+    --fabric-surface: #191919;
+    --fabric-panel: #202020;
+    --fabric-raised: #2a2a2a;
+    --fabric-raised-hi: #343434;
+    --fabric-preview: #252525;
+    --fabric-text: #e0e0e0;
+    --fabric-text-mid: rgb(224 224 224 / 0.6);
+    --fabric-text-dim: rgb(224 224 224 / 0.38);
+    --fabric-text-faint: rgb(224 224 224 / 0.2);
+    --fabric-icon: rgb(224 224 224 / 0.55);
+    --fabric-danger: #ff7a7a;
+    --fabric-success: #74d39b;
+    --fabric-text-rgb: 224 224 224;
+    --fabric-danger-rgb: 255 122 122;
+    --fabric-success-rgb: 116 211 155;
+    --fabric-on-danger: #2b0f0f;
+    --fabric-line: #4a4a4a;
+    --fabric-line-hi: #5a5a5a;
+    --fabric-raised-press: #3c3c3c;
+    --fabric-neutral: #8c8c8c;
+    --fabric-muted: #6e6e6e;
+    --fabric-edge: inset 0 0 1.5px rgb(255 255 255 / 0.08);
+    --fabric-hairline: rgb(255 255 255 / 0.06);
+    --fabric-primary-hover: #ffffff;
+    --fabric-knob: rgb(224 224 224 / 0.6);
+    --fabric-knob-shadow: none;
+    --fabric-check-edge: inset 0 0 0 1.5px #343434;
+    --fabric-check-round: transparent;
+    --fabric-check-round-edge: inset 0 0 0 1.5px #4a4a4a;
+    --fabric-check-hover: inset 0 0 0 1.5px #4a4a4a;
+    --fabric-check-round-hover: inset 0 0 0 1.5px #5a5a5a;
+    --fabric-card: var(--fabric-panel);
+    --fabric-scrim: rgb(0 0 0 / 0.5);
+    --fabric-selected: var(--fabric-raised);
+    --fabric-on-selected: var(--fabric-text);
+    --fabric-slide-edge: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    --fabric-zone-focus: inset 0 0 0 1.5px rgb(224 224 224 / 0.22);
+    --fabric-tint: rgb(255 255 255 / 0.06);
+    --fabric-cloth: 69 68 67;
+    --fabric-shimmer: rgb(255 255 255 / 0.14);
+    --fabric-weave: 0.72;
+    --fabric-fold-shade: 0.62;
+    --fabric-icon-bg: 30;
+    --fabric-ring: 0 0 0 1.5px rgb(255 255 255 / 0.45);
+    --fabric-focus: 1.5px solid rgb(255 255 255 / 0.45);
+    --fabric-focus-color: rgb(255 255 255 / 0.45);
+    --fabric-shadow: none;
+    --fabric-panel-edge: none;
+    --fabric-radius: 15px;
+    --fabric-cell-radius: 10px;
+    --fabric-radius-sm: 8px;
+    --fabric-roundness: 0.4;
+    --fabric-tuck: 15px;
+    --fabric-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --fabric-ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+    --fabric-ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+    --fabric-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+    --fabric-ease-in-out-quick: cubic-bezier(0.45, 0, 0.3, 1);
+    --fabric-ease-settle: cubic-bezier(0.3, 1.4, 0.5, 1);
+    --fabric-ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+    --fabric-ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
+    --fabric-ease-chevron: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+  [data-theme="dark"] {
+    color-scheme: dark;
+}
+  [data-theme="light"] {
+    color-scheme: light;
+    --fabric-page: #ffffff;
+    --fabric-surface: #ffffff;
+    --fabric-panel: #fbfbfb;
+    --fabric-raised: #f0f0f0;
+    --fabric-raised-hi: #e8e8e8;
+    --fabric-preview: #f4f4f4;
+    --fabric-text: #1e1e1e;
+    --fabric-text-mid: rgb(30 30 30 / 0.55);
+    --fabric-text-dim: rgb(30 30 30 / 0.4);
+    --fabric-text-faint: rgb(30 30 30 / 0.2);
+    --fabric-icon: rgb(30 30 30 / 0.55);
+    --fabric-danger: #e7000b;
+    --fabric-success: #16a34a;
+    --fabric-text-rgb: 30 30 30;
+    --fabric-danger-rgb: 231 0 11;
+    --fabric-success-rgb: 22 163 74;
+    --fabric-on-danger: #ffffff;
+    --fabric-line: #ededed;
+    --fabric-line-hi: #a3a3a3;
+    --fabric-raised-press: #dcdcdc;
+    --fabric-neutral: #a3a3a3;
+    --fabric-muted: #d4d4d4;
+    --fabric-edge: inset 0 0 0 1px #ededed;
+    --fabric-hairline: #ededed;
+    --fabric-primary-hover: #2e2e2e;
+    --fabric-knob: #ffffff;
+    --fabric-knob-shadow: none;
+    --fabric-check-edge: inset 0 0 0 1px #ededed;
+    --fabric-check-round: #ffffff;
+    --fabric-check-round-edge: inset 0 0 0 1px #ededed;
+    --fabric-check-hover: inset 0 0 0 1px #a3a3a3;
+    --fabric-check-round-hover: inset 0 0 0 1px #a3a3a3;
+    --fabric-card: #ffffff;
+    --fabric-scrim: rgb(255 255 255 / 0.75);
+    --fabric-selected: #1e1e1e;
+    --fabric-on-selected: #ffffff;
+    --fabric-slide-edge: 0 0 0 0 transparent;
+    --fabric-zone-focus: inset 0 0 0 1px #a3a3a3;
+    --fabric-tint: rgb(0 0 0 / 0.04);
+    --fabric-cloth: 200 200 200;
+    --fabric-shimmer: rgb(0 0 0 / 0.09);
+    --fabric-weave: 0.48;
+    --fabric-fold-shade: 0.2;
+    --fabric-icon-bg: 255;
+    --fabric-ring: inset 0 0 0 1px #a3a3a3;
+    --fabric-focus: 1.5px solid #a3a3a3;
+    --fabric-focus-color: rgb(163 163 163 / 0.8);
+    --fabric-shadow: none;
+    --fabric-panel-edge: inset 0 0 0 1px #ededed;
+}
+  .fui {
+    font-size: 14px;
+    line-height: normal;
+    color: var(--fabric-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+  .fui *, .fui *::before, .fui *::after {
+    box-sizing: border-box;
+}
+  :where(.fui) .icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    display: block;
+    color: var(--fabric-icon);
+}
+  :where(.fui) .icon :is(path, circle, rect, line, polyline, ellipse) {
+    stroke: rgb(from currentColor calc(r * alpha + var(--fabric-icon-bg) * (1 - alpha)) calc(g * alpha + var(--fabric-icon-bg) * (1 - alpha)) calc(b * alpha + var(--fabric-icon-bg) * (1 - alpha)) / 1);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+  :where(.fui) .icon [fill="currentColor"] {
+    fill: rgb(from currentColor calc(r * alpha + var(--fabric-icon-bg) * (1 - alpha)) calc(g * alpha + var(--fabric-icon-bg) * (1 - alpha)) calc(b * alpha + var(--fabric-icon-bg) * (1 - alpha)) / 1);
+}
+  :where(.fui) .icon--sm {
+    width: 16px;
+    height: 16px;
+}
+  :where(.fui) .cloth {
+    position: absolute;
+    left: 0;
+    z-index: 2;
+    display: none;
+    pointer-events: none;
+    clip-path: inset(0 -100px -140px -100px);
+}
+  :where(.fui) .cloth canvas {
+    position: absolute;
+    pointer-events: none;
+}
+/* Fabric Kit, fitted to this site: square corners, the site's type and colours. */
+.fui { font-family: var(--font-swatch); --fabric-radius: 0px; --fabric-cell-radius: 0px; --fabric-radius-sm: 0px; --fabric-roundness: 0; }
+[data-theme="light"] .fui:not([data-theme="dark"]) { --fabric-card: #FFFFFF; --fabric-page: #F5F1E8; --fabric-text: #03023A; --fabric-text-rgb: 3 2 58; --fabric-text-mid: rgb(3 2 58 / 0.7); --fabric-text-dim: rgb(3 2 58 / 0.5); --fabric-edge: inset 0 0 0 2px #03023A; --fabric-focus: 2px solid #03023A; }
+[data-theme="dark"] .fui, .fui[data-theme="dark"] { --fabric-card: #0A0958; --fabric-page: #03023A; --fabric-panel: #0A0958; --fabric-text: #EFEBDD; --fabric-text-rgb: 239 235 221; --fabric-text-mid: rgb(239 235 221 / 0.7); --fabric-text-dim: rgb(239 235 221 / 0.5); --fabric-edge: inset 0 0 0 2px #EFEBDD; --fabric-focus: 2px solid #EFEBDD; }
+/* The cloth map is printed in navy in both themes. */
+.fui-map.fmap {
+  user-select: none; /* a pin drag must not select the city names */
+  --map-bg: #03023A; --map-back: #0A0958; --map-cover: #0A0958; --map-cover-ink: #DCDCDC;
+  --map-ink: #EFEBDD; --map-ink-rgb: 239 235 221; --map-relief: #EFEBDD;
+}
+/* The zip: navy cloth in the light theme, khaki cloth in the dark theme; the section's own rule is its edge. */
+.fui-zipper.zip { --fabric-cloth: 3 2 58; --zip-stitch: rgb(239 235 221 / 0.35); background: var(--panel); box-shadow: none; }
+[data-theme="dark"] .fui-zipper.zip { --fabric-cloth: 201 185 154; --zip-stitch: rgb(3 2 58 / 0.35); }
+/* ASCII art: white glyphs on black. Screen drops the black on navy; inverted and multiplied it drops the white on calico. */
+.ascii { mix-blend-mode: screen; opacity: 0.55; }
+[data-theme="light"] .ascii { filter: invert(1); mix-blend-mode: multiply; }

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AG Agencies supply floor</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #F5F1E8; }
+  /* the edges fade into the page ground, so the iframe shows no box; pointer-events off: the page keeps its scroll */
+  canvas { display: block; pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(0deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(0deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  button { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 7px 12px; border: 2px solid #1E1A14; border-radius: 0;
+    background: #F5F1E8; color: #1E1A14; font: 700 12px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: .08em;
+    text-transform: uppercase; cursor: pointer; }
+  button:hover { background: #1E1A14; color: #F5F1E8; }
+  button:focus-visible { outline: 2px solid #F26A1B; outline-offset: 2px; }
+</style>
+<!-- harness-2d.js and lib/ are the papercraft kit, copied unchanged (MIT, LICENSE-papercraft.txt); scene.js is this scene -->
+<script type="importmap">{ "imports": { "papercraft/lib/paper-sound.js": "./silent-sound.js", "papercraft/": "./" } }</script>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Paper pop-up model of the AG Agencies supply floor: a garment rail, safety workwear, corporate wear and gift boxes in front of a warehouse, with a delivery truck."></canvas>
+<button id="fold" type="button">Unfold</button>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

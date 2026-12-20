@@ -7,9 +7,11 @@ export default defineConfig({
   // GitHub Pages serves the site under /<repo>/; the Pages workflow sets VITE_BASE.
   base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
+  // Only the app's own page is scanned for dependencies; public/ holds self-contained pages (the papercraft scene).
+  optimizeDeps: { entries: ['index.html'] },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, '.'),
+      '@': path.resolve(__dirname, 'src'),
     },
   },
   server: {
