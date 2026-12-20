@@ -20,24 +20,22 @@
   --focus-fill: #1F2736;
 }
 
-/* A free Helvetica for devices without Helvetica Neue (Windows, Android, Linux). Licence: src/fonts/LICENSE.txt. */
-@font-face { font-family: "TeX Gyre Heros"; font-weight: 400; font-display: swap; src: url("./fonts/heros-regular.woff2") format("woff2"); }
-@font-face { font-family: "TeX Gyre Heros"; font-weight: 700; font-display: swap; src: url("./fonts/heros-bold.woff2") format("woff2"); }
-
 @theme inline {
-  --font-site: "Helvetica Neue", "TeX Gyre Heros", Helvetica, Arial, sans-serif;
-  --font-logo: "Syne", "Helvetica Neue", Arial, sans-serif;
+  /* The pair from the old Lookbook design: Inter for text, Syne for the logo and the big titles. */
+  --font-site: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Syne", "Helvetica Neue", Arial, sans-serif;
   /* The whole type scale: four sizes, in regular and bold. Do not add sizes; only the logo has its own. */
   --text-small: 0.9375rem;
   --text-small--line-height: 1.5;
   --text-body: 1.125rem;
   --text-body--line-height: 1.55;
-  --text-heading: clamp(1.75rem, 3vw, 2.75rem);
+  --text-heading: clamp(1.5rem, 2.6vw, 2.75rem);
   --text-heading--line-height: 1.08;
-  --text-heading--letter-spacing: -0.025em;
-  --text-display: clamp(2.5rem, 4.6vw, 4.5rem);
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.035em;
+  --text-heading--letter-spacing: -0.02em;
+  /* Sized from the width of its own block (cqi): Syne is so wide that a viewport size splits words. */
+  --text-display: clamp(1.65rem, 5.6cqi, 5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.025em;
   --color-ground: var(--ground);
   --color-ink: var(--ink);
   --color-panel: var(--panel);

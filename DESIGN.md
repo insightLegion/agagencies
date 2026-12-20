@@ -28,27 +28,26 @@ swatch strip in the side rail.
 ### Logo
 
 A deep blue rectangle with the name in Syne 800, uppercase, with a 6 degree slant (`src/components/Logo.tsx`).
-The logo is the only uppercase text on the page.
+The logo and the Syne headings are the only uppercase text on the page.
 
 ### Type
 
-**Helvetica** for all text: Helvetica Neue on a device that has it (Apple), and TeX Gyre Heros, which the site supplies
-(`src/fonts/`), on all other devices. **Syne** 800 is for the logo only. The film keeps
-its own lettering in Bricolage Grotesque.
+The pair from the old Lookbook design. **Syne** 800, uppercase, for the logo, the top heading and the section headings.
+**Inter** for all other text. The film keeps its own lettering in Bricolage Grotesque.
 
-There are four sizes and two weights (400 and 700). The tokens are in `src/index.css`. Do not add a size.
+There are four sizes. Inter has two weights (400 and 700). The tokens are in `src/index.css`. Do not add a size.
 
 | Token | Size | Use |
 |-------|------|-----|
-| `text-display` | clamp(2.5rem, 4.6vw, 4.5rem), bold | The heading at the top of the page |
-| `text-heading` | clamp(1.75rem, 3vw, 2.75rem), bold | Band and section headings |
+| `text-display` | clamp(1.65rem, 5.6cqi, 5rem), Syne; `cqi` is the width of the title block, which spans the page | The heading at the top of the page |
+| `text-heading` | clamp(1.5rem, 2.6vw, 2.75rem), Syne | Band and section headings |
 | `text-body` | 1.125rem | Text, buttons, list titles (bold) |
 | `text-small` | 0.9375rem | Navigation, labels, form fields, list details, footer |
 
 ### Writing
 
 Say what the company does in plain, short sentences. Do not use words such as "premium", "trusted" or "solutions".
-Keep the top heading at three lines or fewer on a desktop screen.
+Keep the top heading short. Syne is very wide.
 
 ### Layout
 
