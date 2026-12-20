@@ -15,7 +15,7 @@ export const nav = [
   { name: 'About', href: '#about' },
   { name: 'Products', href: '#products' },
   { name: 'For buyers', href: '#buyer' },
-  { name: 'Partner with us', href: '#supplier' },
+  { name: 'For suppliers', href: '#supplier' },
 ];
 
 export const hero = {
@@ -68,7 +68,7 @@ export const delivery = {
 export const custom = {
   title: 'Need something custom?',
   body: 'Logo embroidery, printing, custom packaging and mixed orders. Tell our sourcing team what you need.',
-  cta: { label: 'Contact sourcing team', href: '#buyer' },
+  cta: { label: 'Contact us', href: '#buyer' },
   zipHint: 'Pull the zip',
 };
 
