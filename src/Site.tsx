@@ -39,7 +39,7 @@ const form = {
 };
 // Forms on the inverse (buyer) band: the band is ink-coloured, so the button is hi-vis.
 const inverseForm = { ...form, input: `${form.input} border-ground`, button: `${button} bg-hivis text-[#0C1224] hover:bg-ground hover:text-ink focus-visible:outline-ground` };
-const h2 = 'font-bold text-heading text-balance';
+const h2 = 'font-head font-extrabold uppercase text-heading text-balance break-words';
 const frame = `border-2 ${rule}`;
 
 export default function Site() {
@@ -56,7 +56,7 @@ export default function Site() {
           <a href="#buyer" className={`${primary} mt-4 px-4 py-2.5`}>Get a quote</a>
         </nav>
         <div className="md:hidden flex items-center gap-4">
-          <MobileMenu className="text-small font-bold" panelClass="bg-ground text-ink font-site font-bold" ctaClass={primary} />
+          <MobileMenu className="text-small font-bold" panelClass="bg-ground text-ink font-head font-extrabold uppercase" ctaClass={primary} />
           <a href="#buyer" className="bg-accent text-[#EFEBDD] px-3 py-2 text-small font-bold">Quote</a>
         </div>
         <div className="hidden md:flex items-center justify-between gap-3">
@@ -69,23 +69,26 @@ export default function Site() {
 
       <main className="min-w-0">
         <section className={`relative grid lg:grid-cols-2 border-b-2 ${rule}`}>
-          <div className="p-6 md:p-12 flex flex-col justify-between gap-10">
+          {/* The title runs across the whole page, as in the old Lookbook design. */}
+          <div className={`@container lg:col-span-2 p-6 md:p-12 space-y-6 border-b-2 ${rule}`}>
             <p className="text-small">{hero.tag}</p>
+            <h1 className="font-head font-extrabold uppercase text-display text-balance break-words">{hero.title}</h1>
+          </div>
+          <div className="@container p-6 md:p-12 flex flex-col justify-center gap-8">
             <div>
-              <h1 className="font-bold text-display text-balance">{hero.title}</h1>
-              <p className="mt-6 max-w-md text-body">{hero.body}</p>
+              <p className="max-w-md text-body">{hero.body}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href={hero.secondary.href} className={primary}>{hero.secondary.label}</a>
                 <a href={hero.primary.href} className={`${button} ${frame} hover:bg-ink hover:text-ground focus-visible:outline-ink`}>{hero.primary.label}</a>
               </div>
             </div>
-            <ul className={`grid grid-cols-[auto_auto_auto] text-small ${frame} divide-x-2 divide-ink`}>
+            <ul className={`grid @sm:grid-cols-[auto_auto_auto] text-small ${frame} divide-y-2 @sm:divide-y-0 @sm:divide-x-2 divide-ink`}>
               {hero.points.map((p) => <li key={p} className="px-3 py-2.5">{p}</li>)}
             </ul>
           </div>
 
           {/* A deck of cloth cards, one per product, over that product's photo. The cord changes the theme. */}
-          <div className={`relative min-h-[30rem] lg:min-h-[38rem] grid place-items-center overflow-hidden border-t-2 lg:border-t-0 lg:border-l-2 ${rule} p-6 bg-panel`}>
+          <div className={`relative min-h-[30rem] grid place-items-center overflow-hidden border-t-2 lg:border-t-0 lg:border-l-2 ${rule} p-6 pt-32 bg-panel`}>
             <ProductDeck />
             <PullCord
               checked={theme === 'dark'}
