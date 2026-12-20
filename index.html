@@ -5,12 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="AG Agencies, Kolkata: garments, safety workwear, corporate wear and corporate gifting for businesses across India." />
     <title>AG Agencies</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2303023A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='%23DCDCDC'%3EAG%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400..800&family=Outfit:wght@300..800&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Unbounded:wght@400..800&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Syne:wght@500..800&family=Inter:wght@400..600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Big+Shoulders+Display:wght@600..900&family=Schibsted+Grotesk:wght@400..700&family=Saira+Stencil+One&family=Work+Sans:wght@400..700&family=Gloock&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Syne:wght@800&display=swap" rel="stylesheet" />
+    <script>
+      // Theme before first paint: the stored choice, else the system setting.
+      document.documentElement.dataset.theme = localStorage.getItem('ag-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
     <style>
       /* Boot loader: visible before any JS runs; App hides it once a design has rendered. */
-      #boot { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; background: #F2F1EE; color: #2A2A2A; font: 500 0.875rem/1.4 system-ui, sans-serif; transition: opacity .4s ease, visibility .4s; }
+      #boot { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; background: #F5F1E8; color: #03023A; font: 500 0.875rem/1.4 system-ui, sans-serif; transition: opacity .4s ease, visibility .4s; }
       #boot.boot-done { opacity: 0; visibility: hidden; pointer-events: none; }
       #boot svg { width: 200px; height: 157px; }
       #boot .gear { transform-box: fill-box; transform-origin: center; }
@@ -18,6 +23,8 @@
       #boot .g2 { animation: boot-spin 2s linear infinite reverse; }
       @keyframes boot-spin { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { #boot .gear { animation-duration: 12s; } }
+      [data-theme="dark"] #boot { background: #03023A; color: #EFEBDD; }
+      [data-theme="dark"] #boot .hub { fill: #03023A; }
     </style>
   </head>
   <body>
@@ -30,12 +37,12 @@
         <g class="gear g1" fill="currentColor">
           <use href="#t1" /><use href="#t1" transform="rotate(30 50 55)" /><use href="#t1" transform="rotate(60 50 55)" /><use href="#t1" transform="rotate(90 50 55)" /><use href="#t1" transform="rotate(120 50 55)" /><use href="#t1" transform="rotate(150 50 55)" /><use href="#t1" transform="rotate(180 50 55)" /><use href="#t1" transform="rotate(210 50 55)" /><use href="#t1" transform="rotate(240 50 55)" /><use href="#t1" transform="rotate(270 50 55)" /><use href="#t1" transform="rotate(300 50 55)" /><use href="#t1" transform="rotate(330 50 55)" />
           <circle cx="50" cy="55" r="23" />
-          <circle cx="50" cy="55" r="8" fill="#F2F1EE" />
+          <circle class="hub" cx="50" cy="55" r="8" fill="#F5F1E8" />
         </g>
-        <g class="gear g2" fill="#B5462E">
+        <g class="gear g2" fill="#F26A1B">
           <use href="#t2" /><use href="#t2" transform="rotate(45 80 34.5)" /><use href="#t2" transform="rotate(90 80 34.5)" /><use href="#t2" transform="rotate(135 80 34.5)" /><use href="#t2" transform="rotate(180 80 34.5)" /><use href="#t2" transform="rotate(225 80 34.5)" /><use href="#t2" transform="rotate(270 80 34.5)" /><use href="#t2" transform="rotate(315 80 34.5)" />
           <circle cx="80" cy="34.5" r="13" />
-          <circle cx="80" cy="34.5" r="4.5" fill="#F2F1EE" />
+          <circle class="hub" cx="80" cy="34.5" r="4.5" fill="#F5F1E8" />
         </g>
       </svg>
       <p>Loading AG Agencies</p>

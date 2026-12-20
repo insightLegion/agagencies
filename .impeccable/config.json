@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/papercraft/index.html"
+        ],
+        "createdAt": "2026-12-20T17:44:47.400Z",
+        "reason": "agent decided: the paper scene's ground is the site's Calico token (#F5F1E8) from the Swatch design the user asked to keep, so the frame meets the page with no visible box"
+      }
+    ]
+  }
+}

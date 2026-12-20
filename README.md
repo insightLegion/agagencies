@@ -8,7 +8,7 @@ This is the front-end codebase for the AG Agencies website. It is built using mo
 - **Vite 6**: Extremely fast build tool and development server.
 - **Tailwind CSS 4**: Utility-first CSS framework for styling directly in components.
 - **Motion (framer-motion)**: Animation library for smooth micro-interactions.
-- **Lucide React**: Beautiful, consistent icon pack.
+- **Fabric Kit**: Cloth-physics components (map, card stack, zipper, pull cord), copied into `src/components/fabricui/`.
 
 ## How to Start the Local Server
 
@@ -29,34 +29,37 @@ This is the front-end codebase for the AG Agencies website. It is built using mo
 
 ## Project Structure (What Does What?)
 
-- `index.html`: The entry point. Loads the Google Fonts used by the designs.
-- `src/main.tsx`: Where React attaches to the HTML.
-- `src/App.tsx`: Picks the active design (A, B or C) and renders the bottom switcher.
-- `src/content.ts`: **All text, links, categories, images and form fields.** Edit copy here; every design reads it.
-- `src/components/LeadForm.tsx`: The shared buyer / supplier form, styled by each design.
-- `src/VariantSwitcher.tsx`: The small sliding menu at the bottom of every page that switches designs.
-- `src/variants/`: One folder per design, each with its page component and a `DESIGN.md` describing tokens, layout and the A/B hypothesis:
-  - `ledger/` (A), `atelier/` (B), `studio/` (C), `swatch/` (D), `lookbook/` (E), `orderform/` (F), and the animated `loom/` (G), `dispatch/` (H), `fitting/` (I).
-- `src/components/`: shared `LeadForm`, `StepForm` (two-step form), `MobileMenu`, and `quote.ts` (category prefill).
-- `DESIGNS.md`: The A/B test plan and how the switcher works.
+- `index.html`: The entry point. Loads the fonts, sets the theme before the page shows, and holds the loading screen.
+- `src/App.tsx`: Starts the page.
+- `src/Site.tsx`: The page. All sections are in this file.
+- `src/content.ts`: **All text, links, categories, images and form fields.** Edit copy here.
+- `src/index.css`: Colours for the light theme and the dark theme, and the Fabric Kit theme.
+- `src/theme.ts`: The light / dark switch. The choice is kept in the browser.
+- `src/components/`: `Logo`, `LeadForm`, `MobileMenu`, `InView`, `quote.ts` (category prefill), and `fabricui/` (Fabric Kit).
+- `src/effects/`: `DeliveryMap` (India cloth map) and `Globe` (dot globe).
+- `src/lib/`: The engines of Fabric Kit (`fabricui/`) and glyph-3d (`glyph3d/`, licence in `NOTICE.md`).
+- `public/img/`: The photos, as WebP files.
+- `public/film/`: The brand film. Its source is in `film/` (see `film/README.md` to build it again).
+- `public/papercraft/`: The paper pop-up scene. It is a separate small page that the site shows in a frame.
+- `DESIGN.md`: Colours, type, layout and the list of effects.
 
 ## How to Code / Change Specific Parts
 
 ### 1. Changing Text or Content
 
-Open `src/content.ts` and edit the string. All three designs update.
+Open `src/content.ts` and edit the string. Two exceptions: the texts on the back of the map are in
+`src/lib/fabricui/map-engine.js`, and the texts in the film are in `film/film.py`.
 
 ### 2. Changing Colors or Styling
 
-Styling uses **Tailwind CSS** classes inside each variant file in `src/variants/`. The colour and type choices of each design are listed in its `DESIGN.md`.
+The colours are variables at the top of `src/index.css`, one set for each theme. Layout uses **Tailwind CSS**
+classes in `src/Site.tsx`.
 
-### 3. Opening a specific design
+### 3. Updating Images
 
-Add `?v=a` through `?v=i` to the URL, or use the switcher tab at the bottom of the page. The choice is remembered in the browser.
-
-### 4. Updating Images
-
-Image URLs live in `src/content.ts` (the `img(...)` calls). Replace the Unsplash IDs with your own image URLs.
+Put a WebP file in `public/img/` and use its name in an `img('name')` call in `src/content.ts`.
+The current photos are from Pexels (free licence). The outline of India on the map is from Natural Earth
+(public domain). The outline in the film is from Survey of India boundaries.
 
 ## Hosting and Deployment
 
