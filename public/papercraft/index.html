@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AG Agencies supply floor</title>
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&display=swap">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #F5F1E8; }
   /* the edges fade into the page ground, so the iframe shows no box; pointer-events off: the page keeps its scroll */
@@ -12,11 +14,11 @@
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(0deg, transparent, #000 6%, #000 94%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(0deg, transparent, #000 6%, #000 94%, transparent);
     -webkit-mask-composite: source-in; mask-composite: intersect; }
-  button { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 7px 12px; border: 2px solid #1E1A14; border-radius: 0;
-    background: #F5F1E8; color: #1E1A14; font: 700 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: .08em;
+  button { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 10px 16px; border: 2px solid #0C1224; border-radius: 0;
+    background: linear-gradient(135deg, #0F3187, #08205F 50%, #04123D) border-box; color: #EFEBDD; font: 800 13px/1 "Syne", "Helvetica Neue", Arial, sans-serif;
     text-transform: uppercase; cursor: pointer; }
-  button:hover { background: #1E1A14; color: #F5F1E8; }
-  button:focus-visible { outline: 2px solid #F26A1B; outline-offset: 2px; }
+  button:hover { filter: brightness(1.45); }
+  button:focus-visible { outline: 2px solid #0C1224; outline-offset: 2px; }
 </style>
 <!-- harness-2d.js and lib/ are the papercraft kit, copied unchanged (MIT, LICENSE-papercraft.txt); scene.js is this scene -->
 <script type="importmap">{ "imports": { "papercraft/lib/paper-sound.js": "./silent-sound.js", "papercraft/": "./" } }</script>

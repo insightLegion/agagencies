@@ -30,20 +30,23 @@ const swatches = categories.map((c) => (c.color.toUpperCase() === BLUE
 // The list markers keep the four brand colours, however many products there are.
 const markers = ['#C9B99A', '#F26A1B', 'var(--corporate)', '#B8744A'];
 const rule = 'border-ink';
-const button = 'inline-flex items-center justify-center px-7 py-3.5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2';
-const primary = `${button} bg-accent text-[#EFEBDD] hover:bg-hivis hover:text-[#0C1224] focus-visible:outline-ink`;
 const form = {
   label: 'block text-small mb-1.5',
   input: 'w-full bg-ground text-ink border-2 border-ink px-3.5 py-2.5 text-small outline-none placeholder:text-ink/45 focus-visible:bg-(--focus-fill)',
-  button: primary,
+  button: 'btn',
 };
-// Forms on the inverse (buyer) band: the band is ink-coloured, so the button is hi-vis.
-const inverseForm = { ...form, input: `${form.input} border-ground`, button: `${button} bg-hivis text-[#0C1224] hover:bg-ground hover:text-ink focus-visible:outline-ground` };
-const h2 = 'font-head font-extrabold uppercase text-heading text-balance break-words';
+// Bands that stay light in the dark theme need a dark outline and focus ring.
+const btnOnLight = 'btn [--btn-edge:#0C1224]';
+const head = 'font-head font-extrabold uppercase';
+const h2 = `${head} text-heading text-balance break-words`;
+// Small titles in lists.
+const h3 = `${head} text-small leading-snug`;
 const frame = `border-2 ${rule}`;
 
 export default function Site() {
   const [theme, toggleTheme] = useTheme();
+  // The buyer band is blue in the light theme and cream in the dark one; its button takes the other colour.
+  const buyerForm = { ...form, input: `${form.input} border-ground`, button: theme === 'dark' ? btnOnLight : 'btn btn-cream' };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
@@ -52,13 +55,10 @@ export default function Site() {
       <aside className={`md:sticky md:top-0 md:h-screen border-b-2 md:border-b-0 md:border-r-2 ${rule} p-4 md:p-5 flex md:flex-col items-center md:items-stretch justify-between gap-3 md:gap-6 bg-ground z-40`}>
         <Logo className="text-sm md:text-base md:py-4" />
         <nav className="hidden md:flex flex-col gap-3 text-small">
-          {nav.map((n) => <a key={n.href} href={n.href} className="hover:underline underline-offset-4">{n.name}</a>)}
-          <a href="#buyer" className={`${primary} mt-4 px-4 py-2.5`}>Get a quote</a>
+          {nav.map((n) => <a key={n.href} href={n.href} className="font-head font-extrabold uppercase hover:underline underline-offset-4">{n.name}</a>)}
+          <a href="#buyer" className="btn mt-4 px-4">Get a quote</a>
         </nav>
-        <div className="md:hidden flex items-center gap-4">
-          <MobileMenu className="text-small font-bold" panelClass="bg-ground text-ink font-head font-extrabold uppercase" ctaClass={primary} />
-          <a href="#buyer" className="bg-accent text-[#EFEBDD] px-3 py-2 text-small font-bold">Quote</a>
-        </div>
+        <MobileMenu className="btn px-4 py-3" panelClass={`bg-ground text-ink ${head}`} ctaClass="btn" />
         <div className="hidden md:flex items-center justify-between gap-3">
           <ul className="flex flex-wrap gap-1" aria-hidden>
             {swatches.map((s) => <li key={s.name} className={`h-6 w-6 ${frame}`} style={{ background: s.bg }} />)}
@@ -78,8 +78,8 @@ export default function Site() {
             <div>
               <p className="max-w-md text-body">{hero.body}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href={hero.secondary.href} className={primary}>{hero.secondary.label}</a>
-                <a href={hero.primary.href} className={`${button} ${frame} hover:bg-ink hover:text-ground focus-visible:outline-ink`}>{hero.primary.label}</a>
+                <a href={hero.secondary.href} className="btn">{hero.secondary.label}</a>
+                <a href={hero.primary.href} className="btn btn-line">{hero.primary.label}</a>
               </div>
             </div>
             <ul className={`grid @sm:grid-cols-[auto_auto_auto] text-small ${frame} divide-y-2 @sm:divide-y-0 @sm:divide-x-2 divide-ink`}>
@@ -115,7 +115,7 @@ export default function Site() {
                     <h2 className={h2}>{c.title}</h2>
                     <p className="mt-4 max-w-md text-body">{c.description}</p>
                   </div>
-                  <a href="#buyer" onClick={quoteFor(c.title)} className="self-start underline underline-offset-4 font-bold">Ask for a quote on {c.title.toLowerCase()}</a>
+                  <a href="#buyer" onClick={quoteFor(c.title)} className={`self-start ${s.ink === DEEP ? btnOnLight : 'btn btn-cream'}`}>Get a quote<span className="sr-only"> on {c.title.toLowerCase()}</span></a>
                 </div>
                 <div className={`relative h-72 md:h-auto border-t-2 md:border-t-0 md:border-l-2 ${rule}`}>
                   <img src={c.image} alt={c.alt} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
@@ -128,7 +128,7 @@ export default function Site() {
           <div className={`grid md:grid-cols-[1fr_minmax(0,44%)] border-b-2 ${rule}`}>
             <div className="p-6 md:p-12 flex flex-col justify-between gap-8">
               <h2 className={h2}>{custom.title}</h2>
-              <a href={custom.cta.href} className={`${primary} self-start`}>{custom.cta.label}</a>
+              <a href={custom.cta.href} className="btn self-start">{custom.cta.label}</a>
             </div>
             <InView className={`min-h-64 border-t-2 md:border-t-0 md:border-l-2 ${rule}`}>
               <Zipper sound={false} label={custom.zipHint} className="h-full min-h-64">
@@ -156,7 +156,7 @@ export default function Site() {
             {about.facts.map((f, i) => (
               <li key={f.title} className="p-6 md:p-8 flex gap-4">
                 <span className={`w-8 h-8 shrink-0 ${frame}`} style={{ background: markers[i % 4] }} aria-hidden />
-                <div><h3 className="font-bold">{f.title}</h3><p className="text-small mt-1">{f.desc}</p></div>
+                <div><h3 className={h3}>{f.title}</h3><p className="text-small mt-1">{f.desc}</p></div>
               </li>
             ))}
           </ul>
@@ -176,7 +176,7 @@ export default function Site() {
             <div className="p-6 md:p-12 flex flex-col justify-center gap-6">
               <h2 className={h2}>{x.title}</h2>
               <p className="max-w-2xl text-body whitespace-pre-line">{x.body}</p>
-              {x.buttonLabel && x.buttonHref && <a href={x.buttonHref} className={`${primary} self-start`}>{x.buttonLabel}</a>}
+              {x.buttonLabel && x.buttonHref && <a href={x.buttonHref} className="btn self-start">{x.buttonLabel}</a>}
             </div>
             {x.image && (
               <div className={`relative h-72 md:h-auto border-t-2 md:border-t-0 md:border-l-2 ${rule}`}>
@@ -195,10 +195,10 @@ export default function Site() {
           <div className="mt-10 grid lg:grid-cols-[1fr_1.8fr] gap-10">
             <ul className="border-2 border-ground divide-y-2 divide-ground self-start">
               {buyer.why.map((w, i) => (
-                <li key={w.title} className="p-4 flex gap-4"><span className="w-3 shrink-0" style={{ background: i === 2 ? 'var(--ground)' : markers[i % 4] }} aria-hidden /><div><h3 className="font-bold">{w.title}</h3><p className="text-small">{w.desc}</p></div></li>
+                <li key={w.title} className="p-4 flex gap-4"><span className="w-3 shrink-0" style={{ background: i === 2 ? 'var(--ground)' : markers[i % 4] }} aria-hidden /><div><h3 className={h3}>{w.title}</h3><p className="text-small">{w.desc}</p></div></li>
               ))}
             </ul>
-            <LeadForm fields={buyer.fields} submit={buyer.submit} success={buyer.success} classes={inverseForm} />
+            <LeadForm fields={buyer.fields} submit={buyer.submit} success={buyer.success} classes={buyerForm} />
           </div>
         </section>
 
@@ -232,7 +232,7 @@ export default function Site() {
         </div>
 
         <footer id="footer" className="p-6 md:p-12 grid gap-8 md:grid-cols-4 text-small">
-          <div><p className="font-bold">{brand.name}</p><p className="mt-2 max-w-xs">{footer.blurb}</p></div>
+          <div><p className={h3}>{brand.name}</p><p className="mt-2 max-w-xs">{footer.blurb}</p></div>
           <ul className="space-y-1.5">{footer.quickLinks.map((l) => <li key={l.href}><a href={l.href} className="hover:underline underline-offset-4">{l.name}</a></li>)}</ul>
           <ul className="space-y-1.5">{categories.map((c) => <li key={c.slug}><a href="#products" className="hover:underline underline-offset-4">{c.title}</a></li>)}</ul>
           <ul className="space-y-1.5">

@@ -6,8 +6,7 @@
   --ink: #0C1224;
   --panel: #EAE4D4;
   /* The quiet gradient of the blue surfaces. */
-  --blue-grad: linear-gradient(135deg, #12389A 0%, #0B2A7A 48%, #071B56 100%);
-  --accent: #0B2A7A;
+  --blue-grad: linear-gradient(135deg, #0F3187 0%, #08205F 50%, #04123D 100%);
   --corporate: var(--blue-grad);
   --corporate-ink: #EFEBDD;
   --focus-fill: #FFF7E6;
@@ -16,7 +15,6 @@
   --ground: #0E121B;
   --ink: #EFEBDD;
   --panel: #171D29;
-  --accent: #1B45B5;
   --focus-fill: #1F2736;
 }
 
@@ -39,8 +37,6 @@
   --color-ground: var(--ground);
   --color-ink: var(--ink);
   --color-panel: var(--panel);
-  --color-accent: var(--accent);
-  --color-navy: #0B2A7A;
   --color-calico: #F5F1E8;
   --color-khaki: #C9B99A;
   --color-hivis: #F26A1B;
@@ -56,6 +52,31 @@ html { scroll-behavior: smooth; background: var(--ground); }
 /* The blue gradient: the logo in both themes; the quotation band in the light theme (it is cream in the dark one). */
 .blue-grad { background-image: var(--blue-grad); }
 [data-theme="light"] .ink-grad { background-image: var(--blue-grad); }
+
+/* Buttons are cut from the same cloth as the logo: blue block, 2px outline, slanted Syne, and a stitched line like a sewn label.
+   The button is slanted and its two layers are slanted back, so only the letters lean. */
+@layer components {
+  .btn {
+    --btn-fill: var(--blue-grad); --btn-text: #EFEBDD; --btn-edge: var(--ink);
+    position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
+    padding: 1rem clamp(1rem, 5vw, 1.75rem); transform: skewX(-6deg); cursor: pointer; text-align: center;
+    font: 800 var(--text-small)/1.2 var(--font-head); text-transform: uppercase; letter-spacing: -0.01em;
+    color: var(--btn-text); outline: none; transition: color 0.2s;
+  }
+  .btn::before, .btn::after { content: ""; position: absolute; transform: skewX(6deg); z-index: -1; transition: filter 0.2s, opacity 0.2s, inset 0.2s; }
+  .btn::before { inset: 0; background: var(--btn-fill); border: 2px solid var(--btn-edge); background-origin: border-box; }
+  .btn::after { inset: 5px; border: 1.5px dashed currentColor; opacity: 0.35; }
+  .btn:hover::before { filter: brightness(1.45); }
+  .btn:hover::after { inset: 7px; opacity: 0.9; }
+  .btn:active { translate: 0 2px; }
+  .btn:focus-visible::before { outline: 2px solid var(--btn-edge); outline-offset: 3px; }
+  /* Second choice next to a blue button: outline only, filled on hover. */
+  .btn-line { --btn-fill: transparent; --btn-text: var(--ink); }
+  .btn-line:hover { --btn-fill: var(--blue-grad); --btn-text: #EFEBDD; }
+  /* On a blue ground: the same button with the colours swapped. */
+  .btn-cream { --btn-fill: #EFEBDD; --btn-text: #08205F; --btn-edge: #EFEBDD; }
+  .btn-cream:hover::before { filter: brightness(1.08); }
+}
 
 /* Fabric Kit theme (added by the shadcn CLI from fabrickit.org/r/theme.json). */
   :root, [data-theme="dark"] {
