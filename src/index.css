@@ -20,8 +20,12 @@
   --focus-fill: #1F2736;
 }
 
+/* A free Helvetica for devices without Helvetica Neue (Windows, Android, Linux). Licence: src/fonts/LICENSE.txt. */
+@font-face { font-family: "TeX Gyre Heros"; font-weight: 400; font-display: swap; src: url("./fonts/heros-regular.woff2") format("woff2"); }
+@font-face { font-family: "TeX Gyre Heros"; font-weight: 700; font-display: swap; src: url("./fonts/heros-bold.woff2") format("woff2"); }
+
 @theme inline {
-  --font-site: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-site: "Helvetica Neue", "TeX Gyre Heros", Helvetica, Arial, sans-serif;
   --font-logo: "Syne", "Helvetica Neue", Arial, sans-serif;
   /* The whole type scale: four sizes, in regular and bold. Do not add sizes; only the logo has its own. */
   --text-small: 0.9375rem;

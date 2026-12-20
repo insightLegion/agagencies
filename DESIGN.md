@@ -32,7 +32,8 @@ The logo is the only uppercase text on the page.
 
 ### Type
 
-**Helvetica** (Helvetica Neue, then Helvetica, then Arial) for all text. **Syne** 800 is for the logo only. The film keeps
+**Helvetica** for all text: Helvetica Neue on a device that has it (Apple), and TeX Gyre Heros, which the site supplies
+(`src/fonts/`), on all other devices. **Syne** 800 is for the logo only. The film keeps
 its own lettering in Bricolage Grotesque.
 
 There are four sizes and two weights (400 and 700). The tokens are in `src/index.css`. Do not add a size.
