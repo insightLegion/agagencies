@@ -23,18 +23,18 @@ export const hero = {
   title: site.hero.title,
   body: site.hero.body,
   primary: { label: 'Explore products', href: '#products' },
-  secondary: { label: 'Get a quotation', href: '#buyer' },
-  points: ['Premium quality', 'Pan-India delivery', 'Trusted partner'],
+  secondary: { label: 'Get a quote', href: '#buyer' },
+  points: ['Bulk pricing', 'Your logo added', 'All-India delivery'],
 };
 
 export const about = {
   title: 'Who we are',
-  p1: 'AG Agencies is a dynamic and modern supplier specializing in high-quality garments, safety workwear, corporate wear, and corporate gifting solutions.',
-  p2: 'Though we are just starting out, our commitment to excellence, modern approach, and dedication to customer satisfaction set us apart. We believe in building lasting relationships through quality products and reliable service.',
+  p1: 'AG Agencies supplies garments, safety workwear, corporate wear and corporate gifts to businesses.',
+  p2: 'We are a new company. We want to keep our customers for years, so we check our products and deliver on time.',
   facts: [
-    { title: 'Based in Kolkata', desc: 'Strategically located in the cultural and commercial hub of Eastern India.' },
-    { title: 'Pan-India reach', desc: 'We ship our products to businesses and organizations across all of India.' },
-    { title: 'Modern solutions', desc: 'A fresh, contemporary approach to traditional B2B supply chains.' },
+    { title: 'Based in Kolkata', desc: 'The commercial hub of Eastern India.' },
+    { title: 'Delivery across India', desc: 'We ship to businesses and organizations in every part of the country.' },
+    { title: 'One supplier', desc: 'Garments, safety wear, uniforms and gifts in one mixed order.' },
   ],
   // A 14 s silent loop made with the Cinetic skill; source in film/.
   film: { src: `${import.meta.env.BASE_URL}film/ag-agencies.mp4`, poster: `${import.meta.env.BASE_URL}film/poster.jpg`, label: 'A short film: four fabric swatches name the product categories, then threads run from Kolkata across a map of India.' },
@@ -87,9 +87,9 @@ const categoryOptions = categories.map((c) => c.title);
 export const buyer = {
   // A pop-up paper scene made with the papercraft skill; a self-contained page in public/papercraft.
   scene: { src: `${import.meta.env.BASE_URL}papercraft/index.html`, title: 'A paper pop-up scene: the AG Agencies warehouse, a garment rail, safety workwear, a suit jacket, gift boxes and a delivery van' },
-  tag: 'For bulk buyers & corporates',
-  title: 'Get a custom quotation',
-  body: "Looking for bulk supplies? Whether it's uniforms for your entire workforce or premium corporate gifts, we provide competitive pricing and tailored solutions.",
+  tag: 'For bulk buyers',
+  title: 'Get a quote',
+  body: "Uniforms for your whole workforce, or gifts for your clients: send us the details and we will send you a price.",
   whyTitle: 'Why buy from us?',
   why: [
     { title: 'Competitive bulk pricing', desc: 'Direct-from-source rates for large orders.' },
@@ -106,14 +106,14 @@ export const buyer = {
     { id: 'buyerBudget', label: 'Estimated budget / target price', type: 'text', placeholder: 'e.g. ₹50,000 or ₹300/unit', required: true },
     { id: 'buyerMessage', label: 'Specific requirements (quantity, sizes, customization)', type: 'textarea', placeholder: 'Describe your bulk requirement in detail', full: true },
   ] as Field[],
-  submit: 'Request custom quotation',
+  submit: 'Request a quote',
   success: { title: 'Quotation request sent', body: 'We have received your request. Our sales team will prepare a custom quote and contact you within 24 hours.', again: 'Send another request' },
 };
 
 export const supplier = {
-  tag: 'For manufacturers & distributors',
+  tag: 'For manufacturers and distributors',
   title: 'Grow your business with us',
-  body: 'Are you a manufacturer or distributor of high-quality garments, safety gear, or corporate gifts? AG Agencies is expanding its network.',
+  body: 'We are looking for more makers and distributors of garments, safety gear and corporate gifts.',
   highlight: 'We welcome domestic and international partners, including suppliers from China and worldwide.',
   why: [
     { title: 'Global & nationwide reach', desc: 'Distribute your products across India and partner with a growing international network.' },
@@ -138,7 +138,7 @@ export const supplier = {
 };
 
 export const footer = {
-  blurb: 'Your trusted partner for garments, safety workwear, and corporate gifting. Delivering excellence across India.',
+  blurb: 'Garments, safety workwear and corporate gifts, delivered across India.',
   quickLinks: [{ name: 'Home', href: '#home' }, ...nav],
   credits: site.credits,
   // Made with the Devault ASCII generator from the corporate wear photo; the characters are the letters of the brand name.

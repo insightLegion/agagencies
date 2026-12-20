@@ -50,10 +50,10 @@ export default function ProductDeck() {
               <div key={c.slug} className="p-3">
                 <img src={photos[i]} alt={c.alt} className="block h-52 w-full object-cover" />
                 <div className="mt-3 flex items-baseline justify-between gap-3">
-                  <h2 className="text-lg font-extrabold tracking-tight">{c.title}</h2>
-                  <span className="text-xs">{i + 1} of {categories.length}</span>
+                  <h2 className="text-body font-bold">{c.title}</h2>
+                  <span className="shrink-0 text-small">{i + 1} of {categories.length}</span>
                 </div>
-                <p className="mt-2 text-sm leading-snug">{c.description}</p>
+                <p className="mt-1 text-small">{c.description}</p>
               </div>
             ))}
           </CardStack>

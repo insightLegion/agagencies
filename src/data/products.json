@@ -1,7 +1,7 @@
 [
   {
     "title": "Garments",
-    "description": "High-quality fabrics and modern designs for everyday comfort and durability.",
+    "description": "Everyday clothing in good, durable fabric.",
     "image": "/img/garments.webp",
     "alt": "A stack of folded shirts held in two hands",
     "swatch": "Khaki",
@@ -9,7 +9,7 @@
   },
   {
     "title": "Safety workwear",
-    "description": "Industry-standard protective gear ensuring safety without compromising mobility.",
+    "description": "Protective gear that meets industry standards and leaves you free to move.",
     "image": "/img/safety.webp",
     "alt": "A worker in a hi-vis vest and a yellow safety helmet",
     "swatch": "Hi-vis orange",
@@ -17,7 +17,7 @@
   },
   {
     "title": "Corporate wear",
-    "description": "Professional and elegant uniforms that represent your brand with pride.",
+    "description": "Smart uniforms that represent your company well.",
     "image": "/img/corporate.webp",
     "alt": "Navy and grey suit jackets on a rail",
     "swatch": "Deep blue",
@@ -25,7 +25,7 @@
   },
   {
     "title": "Corporate gifting",
-    "description": "Thoughtful and premium gifts to appreciate your clients and employees.",
+    "description": "Gifts for your clients and employees, with custom packaging if you want it.",
     "image": "/img/gifting.webp",
     "alt": "Three kraft gift boxes stacked, with a paper tag",
     "swatch": "Kraft",
